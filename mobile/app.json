@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "AssoAI",
+    "slug": "assoai-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "assoai",
+    "jsEngine": "jsc",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "kr.co.assoai.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "팀 채팅에서 사진을 첨부하려면 사진 접근 권한이 필요합니다.",
+        "NSPhotoLibraryAddUsageDescription": "팀 채팅에서 저장된 사진을 첨부하려면 사진 접근 권한이 필요합니다.",
+        "NSCameraUsageDescription": "팀 채팅에서 사진을 촬영해 첨부하려면 카메라 접근 권한이 필요합니다."
+      }
+    },
+    "android": {
+      "package": "kr.co.assoai.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#F8FAFC"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "팀 채팅에서 사진을 첨부하려면 사진 접근 권한이 필요합니다.",
+          "cameraPermission": "팀 채팅에서 사진을 촬영해 첨부하려면 카메라 접근 권한이 필요합니다."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "170b93c7-b0bd-496e-ae0d-091ac29c2cc6"
+      }
+    }
+  }
+}

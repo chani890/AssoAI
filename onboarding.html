@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>환영합니다 - AssoAI</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#365E4C',
+                            light: '#426B57',
+                            dark: '#2D503F',
+                            50: '#F0F5F1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- ✅ 수정: 모바일과 공통 인증 화면 테마 -->
+    <link rel="stylesheet" href="src/css/mobile-web.css?v=1.3">
+</head>
+<body class="mobile-auth bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen flex items-center justify-center p-4 font-sans">
+    
+    <!-- Step 1: 이름 입력 -->
+    <div id="step-name" class="w-full max-w-lg">
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+            <!-- Progress -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between text-sm text-gray-500 mb-2">
+                    <span>1/2 단계</span>
+                    <span>50%</span>
+                </div>
+                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-primary w-1/2 transition-all duration-500"></div>
+                </div>
+            </div>
+            
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">환영합니다! 👋</h1>
+                <p class="text-gray-600">먼저 이름을 알려주세요</p>
+            </div>
+            
+            <!-- Form -->
+            <form id="name-form" class="space-y-6">
+                <div>
+                    <label for="display-name" class="block text-sm font-semibold text-gray-700 mb-2">이름</label>
+                    <input 
+                        type="text" 
+                        id="display-name" 
+                        placeholder="홍길동" 
+                        required
+                        minlength="2"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary-50 outline-none transition-all text-lg"
+                    >
+                    <p class="text-sm text-gray-500 mt-2">다른 사용자들에게 표시될 이름입니다</p>
+                </div>
+                
+                <button 
+                    type="submit"
+                    class="w-full py-3 bg-gradient-to-r from-primary to-primary-light text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/30 transition-all">
+                    다음
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Step 2: 조직 선택 -->
+    <div id="step-organization" class="w-full max-w-lg hidden">
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+            <!-- Progress -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between text-sm text-gray-500 mb-2">
+                    <span>2/2 단계</span>
+                    <span>100%</span>
+                </div>
+                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-primary w-full transition-all duration-500"></div>
+                </div>
+            </div>
+            
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">조직 선택</h1>
+                <p class="text-gray-600">학생회 생성 요청을 보내거나 기존 학생회에 가입하세요</p>
+            </div>
+            
+            <!-- Options -->
+            <div class="space-y-4">
+                <button 
+                    onclick="showCreateOrgForm()"
+                    class="w-full p-6 border-2 border-gray-200 rounded-2xl hover:border-primary hover:bg-primary-50 transition-all text-left group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-900 mb-1">학생회 생성 요청</h3>
+                            <p class="text-sm text-gray-600">새 학생회 개설 요청을 보내고 승인 후 회장으로 시작하세요</p>
+                        </div>
+                        <svg class="w-6 h-6 text-gray-400 group-hover:text-primary transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </button>
+                
+                <button 
+                    onclick="showJoinOrgForm()"
+                    class="w-full p-6 border-2 border-gray-200 rounded-2xl hover:border-primary hover:bg-primary-50 transition-all text-left group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-900 mb-1">기존 학생회 가입</h3>
+                            <p class="text-sm text-gray-600">이미 생성된 학생회를 검색하고 가입 신청하세요</p>
+                        </div>
+                        <svg class="w-6 h-6 text-gray-400 group-hover:text-primary transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Step 3: 학생회 생성 요청 -->
+    <div id="step-create-org" class="w-full max-w-lg hidden">
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+            <!-- Back Button -->
+            <button onclick="backToOrgSelection()" class="mb-6 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span class="font-medium">뒤로</span>
+            </button>
+            
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">학생회 생성 요청</h2>
+                <p class="text-gray-600">조직 정보를 입력하면 플랫폼 관리자가 검토합니다</p>
+            </div>
+            
+            <!-- Form -->
+            <form id="create-org-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">학교명 *</label>
+                    <input 
+                        type="text" 
+                        id="school-name" 
+                        placeholder="○○대학교"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary-50 outline-none transition-all"
+                    >
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">조직명 *</label>
+                    <input 
+                        type="text" 
+                        id="org-name" 
+                        placeholder="컴퓨터공학과 25th 학생회"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary-50 outline-none transition-all"
+                    >
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">조직 유형 *</label>
+                    <select 
+                        id="org-type"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary-50 outline-none transition-all">
+                        <option value="">선택하세요</option>
+                        <option value="TOTAL_COUNCIL">총학생회</option>
+                        <option value="DEPT_COUNCIL">학과 학생회</option>
+                        <option value="CLUB">동아리</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">기수 (선택)</label>
+                    <input 
+                        type="number" 
+                        id="term-number" 
+                        placeholder="25"
+                        min="1"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary-50 outline-none transition-all"
+                    >
+                </div>
+                
+                <button 
+                    type="submit"
+                    class="w-full py-3 bg-gradient-to-r from-primary to-primary-light text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/30 transition-all mt-6">
+                    생성 요청하기
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Step 4: 기존 학생회 가입 -->
+    <div id="step-join-org" class="w-full max-w-2xl hidden">
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+            <!-- Back Button -->
+            <button onclick="backToOrgSelection()" class="mb-6 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span class="font-medium">뒤로</span>
+            </button>
+            
+            <!-- Header -->
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">학생회 검색</h2>
+                <p class="text-gray-600">가입할 학생회를 찾아보세요</p>
+            </div>
+            
+            <!-- Search -->
+            <div class="mb-6">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="search-org" 
+                        placeholder="학교명 또는 조직명으로 검색"
+                        oninput="searchOrganizations()"
+                        class="w-full px-4 py-3 pl-12 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary-50 outline-none transition-all"
+                    >
+                    <svg class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Organization List -->
+            <div id="org-list" class="space-y-3 max-h-96 overflow-y-auto">
+                <!-- JavaScript로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 flex flex-col items-center gap-4">
+            <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-gray-700 font-medium">처리 중...</p>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config/env.js?v=6.0"></script>
+    <script src="config/supabase-config.js"></script>
+    <script src="src/js/organization.js?v=8.0"></script>
+    <script src="src/js/onboarding.js?v=3.0"></script>
+</body>
+</html>

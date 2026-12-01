@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+    
+    <!-- 메인 랜딩 페이지 -->
+    <url>
+        <loc>https://assoai.co.kr/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    
+    <!-- 로그인/회원가입 페이지 -->
+    <url>
+        <loc>https://assoai.co.kr/auth.html</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- 메인 앱 (데모) 페이지 -->
+    <url>
+        <loc>https://assoai.co.kr/demo.html</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- ========== 블로그 ========== -->
+    
+    <!-- 블로그 메인 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- 블로그: 인수인계 가이드 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/handover-guide/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- 블로그: 취임 첫 주 체크리스트 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/first-week-checklist/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 블로그: AI 회의록 작성법 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/meeting-minutes-ai/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 블로그: 예산 관리 가이드 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/budget-management-guide/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 블로그: 공약 이행률 전략 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/pledge-tracking/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 블로그: 홈페이지 필요성 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/why-homepage/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 블로그: 비대위 운영 가이드 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/emergency-committee/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 블로그: 감사 대비 가이드 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/audit-preparation/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- ========== 기능별 랜딩 페이지 ========== -->
+    
+    <!-- 기능: 인수인계 -->
+    <url>
+        <loc>https://assoai.co.kr/features/handover/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 기능: 회의록 -->
+    <url>
+        <loc>https://assoai.co.kr/features/minutes/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 기능: 예산관리 -->
+    <url>
+        <loc>https://assoai.co.kr/features/budget/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 기능: 홈페이지 빌더 -->
+    <url>
+        <loc>https://assoai.co.kr/features/homepage/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+    
+    <!-- 기능: AI 문서 검색 (RAG) -->
+    <url>
+        <loc>https://assoai.co.kr/features/ai-search/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.90</priority>
+    </url>
+    
+    <!-- 블로그: AI 문서 검색 가이드 -->
+    <url>
+        <loc>https://assoai.co.kr/blog/ai-search-guide/</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.88</priority>
+    </url>
+    
+    <!-- 온보딩 페이지 -->
+    <url>
+        <loc>https://assoai.co.kr/onboarding.html</loc>
+        <lastmod>2026-01-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+</urlset>

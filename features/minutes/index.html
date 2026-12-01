@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO 메타 태그 -->
+    <title>AI 회의록 자동 생성 | 총학생회 회의록 작성 - Asso AI</title>
+    <meta name="description" content="총학생회 회의록을 AI가 자동으로 작성합니다. 회의 메모나 녹취를 입력하면 안건별 정리, 결정사항, 담당자, 마감일을 자동 추출해 깔끔한 회의록을 생성합니다.">
+    <meta name="keywords" content="총학생회 회의록, 회의록 자동 작성, AI 회의록, 학생회 회의록 양식, 회의록 작성법, 회의록 템플릿, 회의록 자동화">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://assoai.co.kr/features/minutes/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI 회의록 자동 생성 | 총학생회 회의록 작성">
+    <meta property="og:description" content="회의 메모만 입력하면 AI가 깔끔한 회의록을 자동 생성합니다.">
+    <meta property="og:url" content="https://assoai.co.kr/features/minutes/">
+    
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    
+    <style>
+        /* 라이트 테마 오버라이드 */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+        .nav {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav .logo-icon { color: #4F6BED !important; }
+        .nav .logo-text, .nav-links a {
+            color: #1e293b !important;
+        }
+        .nav-links a:hover { color: #4F6BED !important; }
+        .nav-cta { background: #4F6BED !important; color: white !important; }
+        .footer {
+            background: #f8fafc !important;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer, .footer * { color: #64748b !important; }
+        .footer h4 { color: #1e293b !important; }
+        .footer a:hover { color: #4F6BED !important; }
+        .footer-bottom { border-top-color: #e2e8f0 !important; }
+        
+        .feature-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            color: white;
+            text-align: center;
+        }
+        .feature-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .feature-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .feature-hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+        .feature-hero .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 16px 32px;
+            background: white;
+            color: #f59e0b;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .feature-hero .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .feature-section {
+            padding: 80px 0;
+        }
+        .feature-section:nth-child(even) {
+            background: #f8fafc;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .feature-grid.reverse {
+            direction: rtl;
+        }
+        .feature-grid.reverse > * {
+            direction: ltr;
+        }
+        .feature-text h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        .feature-text p {
+            font-size: 1.1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #475569;
+        }
+        .feature-list li::before {
+            content: "✅";
+            flex-shrink: 0;
+        }
+        .feature-visual {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .mockup-header {
+            background: #f1f5f9;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mockup-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .mockup-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .mockup-dots span:first-child { background: #ef4444; }
+        .mockup-dots span:nth-child(2) { background: #f59e0b; }
+        .mockup-dots span:nth-child(3) { background: #22c55e; }
+        .mockup-content {
+            padding: 2rem;
+        }
+        .ai-workflow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .workflow-step {
+            text-align: center;
+            flex: 1;
+        }
+        .workflow-step .icon {
+            width: 60px;
+            height: 60px;
+            background: #f8fafc;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 0.5rem;
+        }
+        .workflow-step.active .icon {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+        }
+        .workflow-step span {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        .workflow-arrow {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+        }
+        .minutes-preview {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .minutes-preview h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .agenda-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid #f59e0b;
+        }
+        .agenda-item h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .agenda-item p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 0;
+        }
+        .agenda-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .agenda-meta span {
+            color: #94a3b8;
+        }
+        .final-cta {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        .final-cta h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        .final-cta p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .final-cta .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 16px 32px;
+            background: #f59e0b;
+            color: white;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .final-cta .btn:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 768px) {
+            .feature-hero h1 { font-size: 2rem; }
+            .feature-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .feature-grid.reverse { direction: ltr; }
+            .ai-workflow { flex-direction: column; gap: 1rem; }
+            .workflow-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Asso AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#features">기능</a>
+                <a href="../index.html#pricing">도입</a>
+                <a href="../blog/index.html">블로그</a>
+            </div>
+            <a href="../auth.html" class="nav-cta">시작하기</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="feature-hero">
+        <div class="container">
+            <span class="feature-badge">📝 핵심 기능</span>
+            <h1>AI 회의록 자동 생성</h1>
+            <p>회의 메모나 녹취를 입력하면 AI가 안건별로 정리하고,<br>결정사항, 담당자, 마감일을 자동으로 추출해 깔끔한 회의록을 만들어줍니다.</p>
+            <a href="../auth.html" class="btn">
+                지금 시작하기
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Feature 1 -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h2>회의록, 더 이상<br>밤새지 마세요</h2>
+                    <p>회의가 끝나면 메모나 녹취 파일을 업로드하세요. AI가 자동으로 분석해서 깔끔한 회의록을 생성합니다.</p>
+                    <ul class="feature-list">
+                        <li>안건별 자동 분류 및 정리</li>
+                        <li>결정사항 / 보류사항 자동 구분</li>
+                        <li>담당자, 마감일 자동 추출</li>
+                        <li>To-do 리스트 자동 생성</li>
+                        <li>HWP, DOCX, PDF 형식 내보내기</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="mockup-header">
+                        <div class="mockup-dots"><span></span><span></span><span></span></div>
+                        <span style="font-size: 0.85rem; color: #64748b;">회의록 생성</span>
+                    </div>
+                    <div class="mockup-content">
+                        <div class="ai-workflow">
+                            <div class="workflow-step">
+                                <div class="icon">🎤</div>
+                                <span>메모/녹취 입력</span>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step active">
+                                <div class="icon">🤖</div>
+                                <span>AI 분석</span>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="icon">📄</div>
+                                <span>회의록 완성</span>
+                            </div>
+                        </div>
+                        <div class="minutes-preview">
+                            <h4>📋 제43차 정기회의록</h4>
+                            <div class="agenda-item">
+                                <h5>안건 1: 대동제 예산 확정</h5>
+                                <p>✅ 결정: 총 2,000만원 확정</p>
+                                <div class="agenda-meta">
+                                    <span>👤 담당: 문화국장</span>
+                                    <span>📅 마감: 11/25</span>
+                                </div>
+                            </div>
+                            <div class="agenda-item">
+                                <h5>안건 2: 셔틀버스 노선 추가</h5>
+                                <p>🔄 보류: 학교 측 추가 협의 필요</p>
+                                <div class="agenda-meta">
+                                    <span>👤 담당: 복지국장</span>
+                                    <span>📅 다음회의 재논의</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 2 -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-grid reverse">
+                <div class="feature-text">
+                    <h2>공문, 공지문도<br>자동으로 생성</h2>
+                    <p>회의 결과를 바탕으로 학교에 보낼 공문, 학생들에게 보낼 공지문 초안도 AI가 작성해줍니다.</p>
+                    <ul class="feature-list">
+                        <li>회의 결과 → 공문 초안 자동 생성</li>
+                        <li>학교 공문 양식에 맞춘 포맷</li>
+                        <li>SNS/게시판용 공지문 버전</li>
+                        <li>필요시 톤 조절 (공식/친근)</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="mockup-header">
+                        <div class="mockup-dots"><span></span><span></span><span></span></div>
+                        <span style="font-size: 0.85rem; color: #64748b;">문서 생성</span>
+                    </div>
+                    <div class="mockup-content" style="background: #f8fafc;">
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="background: white; padding: 1.25rem; border-radius: 12px; display: flex; align-items: center; gap: 1rem; cursor: pointer; transition: all 0.2s; border: 2px solid transparent;">
+                                <span style="font-size: 2rem;">📨</span>
+                                <div>
+                                    <div style="font-weight: 600; color: #1e293b;">학생지원팀 협조공문</div>
+                                    <div style="font-size: 0.85rem; color: #64748b;">셔틀버스 노선 추가 요청</div>
+                                </div>
+                                <span style="margin-left: auto; color: #4F6BED; font-size: 0.85rem;">생성하기 →</span>
+                            </div>
+                            <div style="background: white; padding: 1.25rem; border-radius: 12px; display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 2rem;">📢</span>
+                                <div>
+                                    <div style="font-weight: 600; color: #1e293b;">대동제 공지문</div>
+                                    <div style="font-size: 0.85rem; color: #64748b;">예산 확정 안내</div>
+                                </div>
+                                <span style="margin-left: auto; color: #4F6BED; font-size: 0.85rem;">생성하기 →</span>
+                            </div>
+                            <div style="background: white; padding: 1.25rem; border-radius: 12px; display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 2rem;">📝</span>
+                                <div>
+                                    <div style="font-weight: 600; color: #1e293b;">회의 결과 요약</div>
+                                    <div style="font-size: 0.85rem; color: #64748b;">SNS 게시용</div>
+                                </div>
+                                <span style="margin-left: auto; color: #4F6BED; font-size: 0.85rem;">생성하기 →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>회의록 작성,<br>5분이면 충분합니다</h2>
+            <p>더 이상 회의 후 밤새며 회의록 쓰지 마세요. AI가 대신 해드립니다.</p>
+            <a href="../auth.html" class="btn">
+                지금 시작하기
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 Asso AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

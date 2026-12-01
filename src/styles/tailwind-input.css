@@ -1,0 +1,34 @@
+/* Tailwind CSS - 프로덕션 빌드 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 커스텀 유틸리티 */
+.primary {
+    color: #6366f1;
+}
+
+.primary-50 {
+    background-color: #eef2ff;
+}
+
+.primary-dark {
+    background-color: #4f46e5;
+}
+
+/* 추가 커스텀 스타일 */
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+

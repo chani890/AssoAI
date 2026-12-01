@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO 메타 태그 -->
+    <title>AI 문서 검색 (RAG) | 총학생회 문서를 자연어로 검색 - Asso AI</title>
+    <meta name="description" content="3년치 회의록, 예산서, 공문을 업로드하면 AI가 자연어로 검색해줍니다. '작년 축제 예산 얼마였어?' 물으면 바로 답변. 총학생회 운영의 모든 기록을 AI가 기억합니다.">
+    <meta name="keywords" content="AI 문서 검색, RAG, 총학생회 문서 관리, 회의록 검색, 예산서 검색, 자연어 검색, 벡터 검색, 학생회 지식 관리, AI 검색 엔진">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://assoai.co.kr/features/ai-search/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI 문서 검색 (RAG) | 자연어로 검색하는 총학생회 기록">
+    <meta property="og:description" content="3년치 회의록, 예산서, 공문을 AI가 검색. '작년 축제 예산?' 물으면 바로 답변합니다.">
+    <meta property="og:url" content="https://assoai.co.kr/features/ai-search/">
+    <meta property="og:site_name" content="Asso AI">
+    <meta property="og:image" content="https://assoai.co.kr/og-image.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI 문서 검색 (RAG) | 자연어로 검색하는 총학생회 기록">
+    <meta name="twitter:description" content="3년치 회의록, 예산서, 공문을 AI가 검색. '작년 축제 예산?' 물으면 바로 답변합니다.">
+    <meta name="twitter:image" content="https://assoai.co.kr/og-image.png">
+    
+    <!-- 구조화된 데이터 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Asso AI - AI 문서 검색 (RAG)",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "총학생회, 학생회의 회의록, 예산서, 공문 등을 AI가 자연어로 검색해주는 RAG 기반 문서 검색 시스템",
+        "featureList": [
+            "자연어 질문으로 문서 검색",
+            "HWP, PDF, DOCX 파일 지원",
+            "3년치 이상 문서 저장 및 검색",
+            "출처 표시로 신뢰성 확보",
+            "조직별 데이터 분리 보안"
+        ]
+    }
+    </script>
+    
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    
+    <style>
+        /* Feature Page Hero - 메인과 동일한 다크 스타일 */
+        .feature-hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            overflow: hidden;
+        }
+        
+        .feature-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        
+        .feature-hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+        
+        .feature-hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+        
+        .feature-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+        
+        .badge-new {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .feature-hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .feature-hero p strong {
+            color: var(--accent);
+        }
+        
+        /* Section Styles - 메인과 동일 */
+        .section-label {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title .highlight {
+            color: var(--accent);
+        }
+        
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* Chat Demo Section */
+        .chat-demo {
+            padding: var(--section-padding) 0;
+            background: var(--bg-secondary);
+        }
+        
+        .chat-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        
+        .chat-window {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .chat-header {
+            background: var(--bg-card);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .chat-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .chat-info h3 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .chat-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        .chat-messages {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-height: 420px;
+        }
+        
+        .message {
+            display: flex;
+            gap: 14px;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+        
+        .message.ai .message-avatar {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border: none;
+        }
+        
+        .message-content {
+            max-width: 70%;
+        }
+        
+        .message-bubble {
+            padding: 16px 20px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .message.user .message-bubble {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-bottom-right-radius: 6px;
+        }
+        
+        .message.ai .message-bubble {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 6px;
+        }
+        
+        .message.ai .message-bubble strong {
+            color: var(--accent-light);
+        }
+        
+        .source-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--accent-light);
+            border-radius: 24px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .chat-input {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            background: var(--bg-card);
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 14px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color var(--transition-base);
+        }
+        
+        .chat-input input:focus {
+            border-color: var(--accent);
+        }
+        
+        .chat-input input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .chat-input button {
+            padding: 14px 28px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .chat-input button:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: var(--section-padding) 0;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 4rem;
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: 32px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+            position: relative;
+        }
+        
+        .step-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        
+        .step-card::after {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+        
+        .step-card:last-child::after {
+            display: none;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .step-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+        
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Use Cases */
+        .use-cases {
+            padding: var(--section-padding) 0;
+            background: var(--bg-secondary);
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 4rem;
+        }
+        
+        .example-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: all var(--transition-base);
+        }
+        
+        .example-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        
+        .example-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .example-question {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .example-answer {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        /* Tech Section */
+        .tech-section {
+            padding: var(--section-padding) 0;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+        
+        .tech-content h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .tech-content > p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .tech-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .tech-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+        
+        .tech-feature:hover {
+            border-color: var(--accent);
+        }
+        
+        .tech-feature-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .tech-feature h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .tech-feature p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        .tech-visual {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            font-family: 'Monaco', 'Menlo', 'Fira Code', monospace;
+        }
+        
+        .tech-visual-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tech-visual-header span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .tech-visual-header span:nth-child(1) { background: #ef4444; }
+        .tech-visual-header span:nth-child(2) { background: #f59e0b; }
+        .tech-visual-header span:nth-child(3) { background: #22c55e; }
+        
+        .tech-code {
+            font-size: 0.85rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+        
+        .tech-code .comment { color: var(--text-muted); }
+        .tech-code .keyword { color: var(--accent-light); }
+        .tech-code .string { color: var(--secondary-light); }
+        .tech-code .function { color: #60a5fa; }
+        
+        /* Security */
+        .security {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+        
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        
+        .security-item {
+            text-align: center;
+            padding: 32px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+        
+        .security-item:hover {
+            border-color: var(--accent);
+        }
+        
+        .security-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .security-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .security-item p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        /* Integrations */
+        .integrations {
+            padding: var(--section-padding) 0;
+        }
+        
+        .integrations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 4rem 0;
+        }
+        
+        .integration-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            text-align: center;
+            transition: all var(--transition-base);
+            position: relative;
+        }
+        
+        .integration-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        
+        .integration-card .coming-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        
+        .integration-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+        }
+        
+        .integration-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .integration-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        /* Agent Vision */
+        .agent-vision {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        
+        .agent-content h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .agent-content > p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .agent-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .agent-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .agent-feature-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-primary);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .agent-feature p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        .agent-feature strong {
+            color: var(--text-primary);
+        }
+        
+        .agent-visual {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+        
+        .agent-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .flow-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: all var(--transition-base);
+        }
+        
+        .flow-item:hover {
+            border-color: var(--accent);
+        }
+        
+        .flow-item.highlight {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent);
+        }
+        
+        .flow-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        
+        .flow-item.highlight .flow-icon {
+            background: var(--accent);
+        }
+        
+        .flow-text {
+            flex: 1;
+        }
+        
+        .flow-text h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+        
+        .flow-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        
+        .flow-arrow {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            padding: 4px 0;
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            padding: var(--section-padding) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-cta::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
+        }
+        
+        .final-cta .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .final-cta h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .final-cta h2 .highlight {
+            color: var(--accent);
+        }
+        
+        .final-cta p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .steps-grid, .integrations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .step-card::after {
+                display: none;
+            }
+            .agent-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .feature-hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .steps-grid, .examples-grid, .tech-grid, .security-grid, .integrations-grid {
+                grid-template-columns: 1fr;
+            }
+            .message-content {
+                max-width: 85%;
+            }
+            .agent-vision {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Asso AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#features">기능</a>
+                <a href="/#pricing">도입</a>
+                <a href="/blog/">블로그</a>
+                <a href="/#faq">FAQ</a>
+            </div>
+            <a href="/auth.html" class="nav-cta">시작하기</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="feature-hero">
+        <div class="feature-hero-bg">
+            <div class="feature-hero-grid"></div>
+            <div class="feature-hero-gradient"></div>
+        </div>
+        <div class="container">
+            <div class="feature-hero-content">
+                <div class="feature-badge">
+                    <span class="badge-new">NEW</span>
+                    <span class="badge-text">🧠 AI 문서 검색 기술</span>
+                </div>
+                <h1>3년치 문서를<br>AI가 기억합니다</h1>
+                <p>회의록, 예산서, 공문을 업로드하면 AI가 자연어로 검색해줍니다.<br><strong>"작년 축제 예산 얼마였어?"</strong> 물으면 출처와 함께 답변.</p>
+                <a href="/auth.html" class="btn btn-primary">
+                    <span>지금 시작하기</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Demo -->
+    <section class="chat-demo">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+                <span class="section-label">실제 사용 예시</span>
+                <h2 class="section-title">물어보세요, <span class="highlight">AI가 찾아드립니다</span></h2>
+            </div>
+            <div class="chat-container">
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <div class="chat-avatar">🧠</div>
+                        <div class="chat-info">
+                            <h3>Asso AI 문서 검색</h3>
+                            <p>제52대 총학생회 '청춘' 문서 342건 학습됨</p>
+                        </div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message user">
+                            <div class="message-avatar">👤</div>
+                            <div class="message-content">
+                                <div class="message-bubble">작년 대동제 예산 얼마 썼어?</div>
+                            </div>
+                        </div>
+                        <div class="message ai">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    2024년 대동제 총 예산은 <strong>8,500만원</strong>이었습니다.<br><br>
+                                    주요 지출 내역:<br>
+                                    • 메인 공연: 4,200만원 (아티스트 섭외비)<br>
+                                    • 무대 설치: 1,800만원<br>
+                                    • 부스 운영: 1,500만원<br>
+                                    • 홍보물 제작: 600만원<br>
+                                    • 기타 운영비: 400만원
+                                </div>
+                                <div class="source-badge">
+                                    📄 출처: 2024_대동제_정산보고서.hwp
+                                </div>
+                            </div>
+                        </div>
+                        <div class="message user">
+                            <div class="message-avatar">👤</div>
+                            <div class="message-content">
+                                <div class="message-bubble">장학금 확대 공약은 어떻게 됐어?</div>
+                            </div>
+                        </div>
+                        <div class="message ai">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    장학금 확대 공약은 현재 <strong>협의 진행 중</strong>입니다.<br><br>
+                                    📌 진행 현황:<br>
+                                    • 2024.09: 학생지원팀에 공문 발송<br>
+                                    • 2024.10: 1차 협의 (긍정적 검토 회신)<br>
+                                    • 2024.11: 예산 증액안 대학본부 상정 예정<br><br>
+                                    다음 집행부에서 후속 조치가 필요합니다.
+                                </div>
+                                <div class="source-badge">
+                                    📄 출처: 제15차_정기회의록.docx
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="무엇이든 물어보세요...">
+                        <button>검색</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="section-label">작동 방식</span>
+                <h2 class="section-title">어떻게 <span class="highlight">작동하나요?</span></h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">📁</div>
+                    <span class="step-number">1</span>
+                    <h3>문서 업로드</h3>
+                    <p>회의록, 예산서, 공문, 보고서를<br>HWP, PDF, DOCX 형식으로 업로드</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🔄</div>
+                    <span class="step-number">2</span>
+                    <h3>AI 학습</h3>
+                    <p>AI가 문서를 분석하고<br>의미 단위로 색인화</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">💬</div>
+                    <span class="step-number">3</span>
+                    <h3>자연어 질문</h3>
+                    <p>일상 언어로 질문하면<br>AI가 관련 정보를 검색</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">✨</div>
+                    <span class="step-number">4</span>
+                    <h3>출처와 함께 답변</h3>
+                    <p>정확한 답변과 함께<br>원본 문서 출처 제공</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="use-cases">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="section-label">사용 사례</span>
+                <h2 class="section-title">이럴 때 <span class="highlight">사용하세요</span></h2>
+                <p class="section-desc">총학생회 운영에서 자주 찾게 되는 정보들</p>
+            </div>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-icon">💰</div>
+                    <div class="example-question">"2023년 학생회비 배분 비율 어땠어?"</div>
+                    <div class="example-answer">2023년 학생회비 총액 3억 2천만원 중 총학생회 45%, 단과대 학생회 35%, 동아리연합 20%로 배분되었습니다.</div>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">📋</div>
+                    <div class="example-question">"학생회관 리모델링 관련 회의 내용 찾아줘"</div>
+                    <div class="example-answer">학생회관 리모델링은 제8차, 12차, 15차 회의에서 논의되었으며, 현재 설계 검토 단계입니다. 예산 5억원 확보 완료.</div>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">📄</div>
+                    <div class="example-question">"학생지원팀에 보낸 공문 양식 보여줘"</div>
+                    <div class="example-answer">2024년 학생지원팀 발송 공문 23건이 있습니다. 가장 최근 공문은 11/15 장학금 확대 요청 건입니다.</div>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">🎯</div>
+                    <div class="example-question">"전임 회장이 못 끝낸 공약 뭐야?"</div>
+                    <div class="example-answer">미완료 공약 3건: ① 장학금 확대 (협의중) ② 통학버스 노선 확대 (예산 미확보) ③ 학생 휴게실 설치 (부지 선정중)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Section -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="section-label">기술</span>
+                <h2 class="section-title">RAG 기술로 <span class="highlight">정확하게 검색</span></h2>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-content">
+                    <h2>문맥을 이해하는<br>AI 검색 엔진</h2>
+                    <p>Asso AI는 최신 RAG(Retrieval-Augmented Generation) 기술을 사용합니다. 단순 키워드 검색이 아닌, 문맥을 이해하고 관련 정보를 찾아 답변합니다.</p>
+                    <div class="tech-features">
+                        <div class="tech-feature">
+                            <div class="tech-feature-icon">🔍</div>
+                            <div>
+                                <h4>벡터 유사도 검색</h4>
+                                <p>의미 기반 검색으로 정확한 정보 탐색</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature">
+                            <div class="tech-feature-icon">🧠</div>
+                            <div>
+                                <h4>GPT-4 기반 답변 생성</h4>
+                                <p>검색 결과를 자연스럽게 요약/정리</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature">
+                            <div class="tech-feature-icon">📎</div>
+                            <div>
+                                <h4>출처 추적</h4>
+                                <p>모든 답변에 원본 문서 링크 제공</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-visual">
+                    <div class="tech-visual-header">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="tech-code">
+                        <span class="comment">// 사용자 질문 임베딩</span><br>
+                        <span class="keyword">const</span> query = <span class="string">"작년 축제 예산"</span>;<br>
+                        <span class="keyword">const</span> embedding = <span class="keyword">await</span> <span class="function">getEmbedding</span>(query);<br><br>
+                        <span class="comment">// 유사 문서 검색</span><br>
+                        <span class="keyword">const</span> docs = <span class="keyword">await</span> <span class="function">searchDocuments</span>({<br>
+                        &nbsp;&nbsp;embedding,<br>
+                        &nbsp;&nbsp;org_id: <span class="string">"총학생회_52대"</span>,<br>
+                        &nbsp;&nbsp;top_k: <span class="string">5</span><br>
+                        });<br><br>
+                        <span class="comment">// AI 답변 생성</span><br>
+                        <span class="keyword">const</span> answer = <span class="keyword">await</span> <span class="function">generateAnswer</span>({<br>
+                        &nbsp;&nbsp;query,<br>
+                        &nbsp;&nbsp;context: docs,<br>
+                        &nbsp;&nbsp;include_sources: <span class="string">true</span><br>
+                        });
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security -->
+    <section class="security">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+                <span class="section-label">보안</span>
+                <h2 class="section-title">데이터는 <span class="highlight">안전하게</span></h2>
+            </div>
+            <div class="security-grid">
+                <div class="security-item">
+                    <div class="security-icon">🔐</div>
+                    <h4>조직별 데이터 분리</h4>
+                    <p>A 총학은 B 총학 데이터에 절대 접근 불가</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">🛡️</div>
+                    <h4>역할 기반 권한</h4>
+                    <p>회장/국장/일반 부원별 열람 범위 설정</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">📋</div>
+                    <h4>검색 로그 기록</h4>
+                    <p>누가 무엇을 검색했는지 추적 가능</p>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon">🗑️</div>
+                    <h4>데이터 삭제권</h4>
+                    <p>언제든 데이터 완전 삭제 요청 가능</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations -->
+    <section class="integrations">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="section-label">🔗 COMING SOON</span>
+                <h2 class="section-title">흩어진 데이터를<br><span class="highlight">한 곳에서 검색</span></h2>
+                <p class="section-desc">카카오톡 단톡방, 슬랙, 노션, 구글 드라이브...<br>총학생회 데이터는 여기저기 흩어져 있습니다. AI 에이전트가 모두 연결합니다.</p>
+            </div>
+            
+            <div class="integrations-grid">
+                <div class="integration-card">
+                    <span class="coming-badge">SOON</span>
+                    <div class="integration-icon">💬</div>
+                    <h3>카카오톡</h3>
+                    <p>집행부 단톡방, 부서별 단톡방 대화 내용 수집</p>
+                </div>
+                <div class="integration-card">
+                    <span class="coming-badge">SOON</span>
+                    <div class="integration-icon">💼</div>
+                    <h3>슬랙</h3>
+                    <p>채널별 대화, 스레드, 파일 자동 수집</p>
+                </div>
+                <div class="integration-card">
+                    <span class="coming-badge">SOON</span>
+                    <div class="integration-icon">📝</div>
+                    <h3>노션</h3>
+                    <p>페이지, 데이터베이스, 위키 내용 동기화</p>
+                </div>
+                <div class="integration-card">
+                    <span class="coming-badge">SOON</span>
+                    <div class="integration-icon">📁</div>
+                    <h3>구글 드라이브</h3>
+                    <p>문서, 스프레드시트, 폴더 전체 연동</p>
+                </div>
+            </div>
+            
+            <div class="agent-vision">
+                <div class="agent-content">
+                    <h3>🤖 AI 에이전트로 확장</h3>
+                    <p>단순 검색을 넘어, AI가 직접 데이터를 수집하고 정리하고 연결합니다. 총학생회의 '디지털 비서'가 됩니다.</p>
+                    <div class="agent-features">
+                        <div class="agent-feature">
+                            <div class="agent-feature-icon">🔄</div>
+                            <p><strong>자동 수집</strong> — 연동된 서비스에서 새로운 대화/문서가 생기면 자동으로 RAG에 추가</p>
+                        </div>
+                        <div class="agent-feature">
+                            <div class="agent-feature-icon">🧩</div>
+                            <p><strong>맥락 연결</strong> — "이 안건은 3주 전 카톡에서 먼저 논의됐어요" 처럼 출처 간 연결</p>
+                        </div>
+                        <div class="agent-feature">
+                            <div class="agent-feature-icon">📊</div>
+                            <p><strong>자동 요약</strong> — 매주/매월 논의 내용을 자동으로 요약 리포트 생성</p>
+                        </div>
+                        <div class="agent-feature">
+                            <div class="agent-feature-icon">🔔</div>
+                            <p><strong>스마트 알림</strong> — "인수인계 시즌에 참고할 자료가 정리됐습니다" 자동 알림</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-visual">
+                    <div class="agent-flow">
+                        <div class="flow-item">
+                            <div class="flow-icon">💬</div>
+                            <div class="flow-text">
+                                <h4>카카오톡 단톡방</h4>
+                                <p>"축제 예산 2천만원으로 잡자"</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-item">
+                            <div class="flow-icon">📝</div>
+                            <div class="flow-text">
+                                <h4>노션 회의록</h4>
+                                <p>제15차 회의 - 축제 예산 확정</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-item">
+                            <div class="flow-icon">📁</div>
+                            <div class="flow-text">
+                                <h4>구글 드라이브</h4>
+                                <p>2024_대동제_예산안.xlsx</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-item highlight">
+                            <div class="flow-icon">🧠</div>
+                            <div class="flow-text">
+                                <h4>Asso AI RAG</h4>
+                                <p>모든 맥락이 연결된 검색</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>3년치 기록을<br><span class="highlight">5분 만에 검색하세요</span></h2>
+            <p>구글 드라이브 뒤지고, 카톡방 검색하고, 선배한테 물어보는 시간을<br>AI 검색 한 번으로 줄여보세요.</p>
+            <a href="/auth.html" class="btn btn-primary">
+                <span>지금 시작하기</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">◈</span>
+                        <span class="logo-text">Asso AI</span>
+                    </div>
+                    <p>학생자치 조직을 위한 AI 운영 OS</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>기능</h4>
+                        <a href="/features/ai-search/">AI 문서 검색</a>
+                        <a href="/features/handover/">인수인계 리포트</a>
+                        <a href="/features/minutes/">회의록 자동 생성</a>
+                        <a href="/features/budget/">예산 관리</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>리소스</h4>
+                        <a href="/blog/">블로그</a>
+                        <a href="/blog/ai-search-guide/">AI 검색 가이드</a>
+                        <a href="/#faq">FAQ</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Asso AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

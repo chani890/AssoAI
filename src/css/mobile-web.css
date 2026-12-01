@@ -1,0 +1,162 @@
+/* ✅ 수정: mobile/constants/theme.ts의 디자인 토큰과 동일한 웹 테마. */
+:root { --asso-primary:#365e4c; --asso-soft:#f0f5f1; --asso-surface:#f3f5f2; --asso-ink:#202522; --asso-muted:#727873; --asso-line:#e8ebe7; }
+body.web-mobile-theme { margin:0; background:#fff; color:var(--asso-ink); }
+#app { height:100dvh; background:#fff; }
+#app button, #app input, #app select, #app textarea { font-family:inherit; }
+#app button { touch-action:manipulation; }
+#app button:focus-visible, #app input:focus-visible, #app summary:focus-visible { outline:2px solid var(--asso-primary); outline-offset:3px; }
+#app .shadow-sm, #app .shadow-lg, #app .shadow-xl { box-shadow:none; }
+#app .bg-gray-50, #app .bg-gray-100 { background-color:var(--asso-surface); }
+#app .bg-gray-900, #app .bg-gray-800 { background-color:var(--asso-primary); }
+#app .text-gray-900, #app .text-gray-800 { color:var(--asso-ink); }
+#app .text-gray-500, #app .text-gray-400 { color:var(--asso-muted); }
+#app .border-gray-200, #app .border-gray-100 { border-color:var(--asso-line); }
+#app .rounded-2xl, #app [class*="rounded-[28px]"] { border-radius:12px; }
+#app .rounded-3xl { border-radius:16px; }
+#app .bg-gradient-to-r, #app .bg-gradient-to-br { background-image:none; background-color:var(--asso-primary); }
+#app #main-content { padding:24px clamp(20px,4vw,52px) 32px; background:#fff; min-height:0; }
+#main-content > :first-child { width:100%; max-width:1120px; margin-inline:auto; }
+.web-app-header { height:72px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 clamp(14px,3.4vw,44px); border-bottom:1px solid var(--asso-line); background:#fff; }
+.web-header-brand { display:flex; align-items:center; gap:9px; }
+.web-brand { font-size:24px; font-weight:800; color:var(--asso-primary); letter-spacing:-1px; white-space:nowrap; }
+.web-icon-button { width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; color:var(--asso-ink); border:0; border-radius:12px; background:transparent; flex-shrink:0; }
+.web-icon-button:hover { background:var(--asso-soft); }
+.web-profile-button { border-radius:50%; color:var(--asso-primary); background:var(--asso-soft); }
+.web-page-title { font-size:15px; font-weight:600; color:var(--asso-muted); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#web-menu { position:fixed; left:0; top:0; bottom:0; width:min(340px,88vw); z-index:80; visibility:hidden; transform:translateX(-100%); transition:transform .2s ease,visibility .2s; box-shadow:12px 0 48px #20252212; }
+#web-menu.is-open { visibility:visible; transform:translateX(0); }
+#web-menu nav { min-height:100px; }
+#web-menu > :last-child { max-height:52dvh; overflow:auto; }
+#web-menu-backdrop { position:fixed; inset:0; z-index:70; background:#20252255; border:0; }
+#web-menu-backdrop[hidden] { display:none; }
+#web-menu-toggle[aria-expanded="true"] { background:var(--asso-soft); }
+#web-bottom-nav { flex-shrink:0; display:flex; justify-content:center; gap:clamp(0px,3vw,40px); border-top:1px solid var(--asso-line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; }
+#web-bottom-nav button { min-width:64px; max-width:160px; flex:1; display:flex; align-items:center; justify-content:center; gap:10px; color:#8c948d; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:600; }
+#web-bottom-nav button[aria-current="page"] { color:var(--asso-primary); background:var(--asso-soft); }
+#right-ai-sidebar { display:none !important; }
+/* Home uses the same welcome banner, shortcuts and list rows as mobile. */
+.mobile-home { display:flex; flex-direction:column; gap:28px; }
+.mobile-welcome { background:var(--asso-primary); color:white; border-radius:14px; padding:24px; }
+.mobile-welcome > p { color:#d3e3d7; font-size:12px; margin-bottom:9px; }
+.mobile-welcome > div { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.mobile-welcome h2 { font-size:21px; font-weight:600; }
+.mobile-welcome time { font-size:12px; color:#d3e3d7; }
+.mobile-shortcuts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:#edf3ee; border-radius:14px; padding:20px 12px; gap:8px; }
+.mobile-shortcuts button { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; color:var(--asso-primary); font-size:12px; font-weight:600; padding:6px; border-radius:10px; }
+.mobile-shortcuts button:hover { background:#e0ebe3; }
+.mobile-shortcuts .shortcut-icon { width:46px; height:46px; display:grid; place-items:center; border-radius:14px; background:#fff; }
+.mobile-section-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:12px; }
+.mobile-section-heading h3 { font-size:16px; font-weight:700; border-left:4px solid var(--asso-primary); padding-left:10px; }
+.mobile-section-heading button { font-size:12px; color:var(--asso-primary); display:flex; align-items:center; gap:5px; }
+.mobile-home-row { width:100%; min-height:84px; display:flex; align-items:center; gap:18px; padding:16px 8px; border-bottom:1px solid var(--asso-line); text-align:left; }
+.mobile-home-row:hover { background:var(--asso-soft); }
+.mobile-row-copy { flex:1; min-width:0; }
+.mobile-row-copy strong { font-size:14px; font-weight:600; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mobile-row-copy small { display:block; font-size:12px; color:var(--asso-muted); margin-top:6px; }
+.mobile-date-box { width:52px; min-height:58px; display:flex; align-items:center; justify-content:center; flex-direction:column; border-radius:10px; background:#edf3ee; color:var(--asso-primary); }
+.mobile-date-box strong { font-size:23px; font-weight:600; }
+.mobile-date-box small { font-size:11px; }
+.mobile-file-icon { color:var(--asso-primary); padding:9px; }
+.mobile-empty { padding:22px 8px; color:var(--asso-muted); font-size:13px; }
+.mobile-expense-amount { font-size:14px; font-weight:700; color:var(--asso-primary); white-space:nowrap; }
+/* Assistant layout and structured answers match the mobile ChatBubble. */
+#app[data-active-tab="ai-assistant"] #main-content { overflow:hidden; display:flex; padding-bottom:0; }
+.mobile-ai-view { display:flex; flex-direction:column; min-height:0; height:100%; }
+.mobile-ai-header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-shrink:0; padding-bottom:18px; }
+.mobile-ai-header h2 { font-size:20px; font-weight:700; color:var(--asso-ink); }
+.mobile-ai-header p { font-size:12px; color:var(--asso-muted); margin-top:5px; }
+.mobile-ai-actions { display:flex; gap:8px; align-items:center; }
+.mobile-ai-button { min-height:40px; padding:9px 13px; border:1px solid var(--asso-line); border-radius:8px; color:var(--asso-primary); font-size:12px; font-weight:600; background:white; }
+.mobile-ai-button:hover { background:var(--asso-soft); }
+.mobile-ai-history { position:relative; }
+.mobile-ai-history summary { cursor:pointer; list-style:none; }
+.mobile-ai-history > div { position:absolute; right:0; top:46px; z-index:30; width:min(340px,76vw); max-height:340px; overflow:auto; background:white; border:1px solid var(--asso-line); border-radius:12px; padding:10px; box-shadow:0 8px 32px #20252212; }
+.mobile-ai-thread { display:flex; align-items:center; border-radius:8px; margin-bottom:4px; }
+.mobile-ai-thread.active { background:var(--asso-soft); }
+.mobile-ai-thread > button:first-child { flex:1; min-width:0; text-align:left; padding:12px; font-size:13px; }
+.mobile-ai-thread small { color:var(--asso-muted); display:block; margin-top:4px; font-size:10px; }
+.mobile-ai-thread > button:last-child { padding:10px; color:var(--asso-muted); }
+.mobile-ai-prompts { flex-shrink:0; padding:0 0 18px; }
+.mobile-ai-prompts #suggested-prompts { display:flex; gap:8px; flex-wrap:wrap; }
+.mobile-ai-prompts button { box-shadow:none; border-radius:8px; background:var(--asso-soft); border-color:var(--asso-line); padding:9px 12px; color:var(--asso-primary); }
+.mobile-ai-messages { flex:1; min-height:0; overflow:auto; padding:12px 0 28px; }
+.asso-message-row { display:flex; gap:10px; align-items:flex-start; margin-bottom:24px; }
+.asso-message-row.user { justify-content:flex-end; }
+.asso-message-avatar { width:24px; flex-shrink:0; text-align:center; color:var(--asso-primary); font-size:12px; padding-top:7px; }
+.asso-message-bubble { min-width:0; max-width:calc(100% - 34px); color:var(--asso-ink); }
+.asso-message-row.user .asso-message-bubble { padding:12px 15px; border-radius:8px; background:var(--asso-surface); max-width:88%; font-size:15px; line-height:1.65; }
+.asso-message-time { font-size:10px; color:var(--asso-muted); margin-top:8px; display:block; }
+.asso-chat-answer { font-size:15px; line-height:1.65; overflow-wrap:anywhere; }
+.asso-chat-answer > * + * { margin-top:12px; }
+.asso-chat-answer h4 { font-size:17px; font-weight:700; color:var(--asso-primary); }
+.asso-chat-answer p { white-space:pre-line; }
+.asso-chat-answer code { background:var(--asso-surface); color:var(--asso-primary); padding:1px 4px; border-radius:4px; font-size:.92em; }
+.asso-answer-list { display:grid; gap:9px; }
+.asso-answer-list li { display:flex; align-items:flex-start; gap:10px; }
+.asso-answer-bullet { color:var(--asso-primary); width:10px; flex-shrink:0; }
+.asso-answer-step { width:25px; height:25px; border-radius:50%; background:var(--asso-soft); color:var(--asso-primary); font-size:12px; font-weight:700; display:grid; place-items:center; flex-shrink:0; }
+.asso-answer-table-wrap { max-width:100%; overflow-x:auto; border:1px solid var(--asso-line); border-radius:8px; }
+.asso-answer-table { width:100%; min-width:300px; border-collapse:collapse; font-size:13px; line-height:1.5; }
+.asso-answer-table th, .asso-answer-table td { padding:11px 13px; border-right:1px solid var(--asso-line); border-bottom:1px solid var(--asso-line); text-align:left; vertical-align:top; }
+.asso-answer-table th { color:var(--asso-primary); font-weight:700; background:var(--asso-soft); }
+.asso-answer-table tr:last-child td { border-bottom:0; }
+.asso-answer-table th:last-child, .asso-answer-table td:last-child { border-right:0; }
+.asso-answer-divider { border:0; border-top:1px solid var(--asso-line); margin-block:16px; }
+.asso-answer-sources { margin-top:18px; padding:14px; border:1px solid var(--asso-line); border-radius:8px; background:var(--asso-soft); }
+.asso-answer-sources > p { color:var(--asso-primary); font-size:12px; font-weight:700; margin-bottom:8px; }
+.asso-answer-sources button, .asso-answer-sources span { display:flex; gap:9px; align-items:center; width:100%; text-align:left; padding:8px 0; color:var(--asso-primary); font-size:12px; overflow-wrap:anywhere; }
+.mobile-ai-compose { flex-shrink:0; border-top:1px solid var(--asso-line); padding:16px 0; background:white; display:flex; gap:10px; }
+.mobile-ai-compose input { flex:1; min-width:0; background:var(--asso-surface); color:var(--asso-ink); border:1px solid var(--asso-line); border-radius:8px; padding:13px 15px; font-size:14px; }
+.mobile-ai-compose button { width:46px; height:46px; display:grid; place-items:center; border-radius:8px; background:var(--asso-primary); color:white; }
+.asso-ai-empty { padding:clamp(24px,6vh,72px) 0; text-align:center; color:var(--asso-muted); }
+.asso-ai-empty strong { display:block; color:var(--asso-primary); font-size:22px; margin-bottom:12px; font-weight:700; }
+@media (max-width:640px) {
+ .web-app-header { height:64px; gap:8px; padding-inline:10px; }
+ .web-brand { font-size:22px; }
+ .web-page-title { font-size:12px; max-width:32vw; }
+ #app #main-content { padding:18px 20px 28px; }
+ #web-bottom-nav { gap:0; padding-inline:5px; }
+ #web-bottom-nav button { min-width:0; flex-direction:column; gap:5px; font-size:10px; padding:5px 4px; background:transparent !important; }
+ .mobile-home { gap:24px; }
+ .mobile-welcome { padding:17px 18px; }
+ .mobile-welcome h2 { font-size:17px; }
+ .mobile-shortcuts { padding:16px 6px; }
+ .mobile-shortcuts button { font-size:10px; }
+ .mobile-ai-header { align-items:flex-start; gap:10px; }
+ .mobile-ai-header h2 { font-size:18px; }
+ .mobile-ai-actions { gap:5px; }
+ .mobile-ai-button { padding:8px 9px; font-size:11px; }
+ .mobile-ai-prompts { padding-bottom:8px; }
+ .mobile-ai-prompts button { font-size:11px; }
+ .mobile-ai-compose { padding:12px 0; }
+ .asso-chat-answer { font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce) { #web-menu { transition:none; } }
+/* ✅ 수정: 웹 인증·온보딩도 같은 색상과 카드 규칙을 사용합니다. */
+body.mobile-auth { background:#f3f5f2; color:var(--asso-ink); }
+.mobile-auth .shadow-xl, .mobile-auth .shadow-lg { box-shadow:none; }
+.mobile-auth .rounded-2xl, .mobile-auth .rounded-3xl { border-radius:12px; }
+.mobile-auth .bg-gradient-to-r, .mobile-auth .bg-gradient-to-br { background-image:none; background-color:var(--asso-primary); }
+.mobile-auth input { min-height:48px; border-color:var(--asso-line); border-radius:8px; }
+.mobile-auth button { min-height:44px; }
+/* ✅ 수정: 팀 채팅도 모바일과 같은 전체 폭 대화 + 접는 대화 목록. */
+#app[data-active-tab="team-chat"] #main-content { display:flex; overflow:hidden; padding-bottom:18px; }
+#app .mobile-team-chat { min-height:0; height:100%; display:flex; flex-direction:column; position:relative; border:0; }
+.mobile-team-chat > section { flex:1; min-height:0; }
+.mobile-chat-room-menu { position:absolute; z-index:30; left:12px; top:18px; }
+.mobile-chat-room-menu summary { list-style:none; cursor:pointer; }
+.mobile-chat-room-menu > div { position:absolute; left:0; top:48px; width:min(340px,calc(100vw - 64px)); max-height:calc(100dvh - 280px); overflow:auto; border:1px solid var(--asso-line); border-radius:12px; background:white; box-shadow:0 8px 32px #20252214; }
+.mobile-chat-room-menu aside { min-height:320px; }
+.mobile-team-header { padding-left:126px; }
+.asso-answer-list { list-style:none; margin:0; padding:0; }
+.asso-answer-sources button { background:transparent; border:0; font-family:inherit; cursor:pointer; }
+@media(max-width:640px) {
+ .mobile-team-header { padding-left:110px; padding-right:8px; }
+ .mobile-team-header > div { gap:8px; }
+ .mobile-team-header > div > div:first-child { display:none; }
+ #team-chat-main-scroll { padding:18px 8px; }
+}
+#app .mobile-team-header { padding-left:126px; }
+#app .mobile-team-chat [class*="shadow-"] { box-shadow:none; }
+#app .font-black { font-weight:700; }
+@media(max-width:640px) { #app .mobile-team-header { padding-left:110px; padding-right:8px; } }

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO 메타 태그 -->
+    <title>총학생회 공식 홈페이지 만들기 | 학생회 웹사이트 빌더 - Asso AI</title>
+    <meta name="description" content="총학생회 공식 홈페이지를 쉽게 만드세요. 인스타그램 대신 검색 가능한 공식 웹사이트로 공약, 예산, 행사 정보를 학생들에게 투명하게 공개하세요.">
+    <meta name="keywords" content="총학생회 홈페이지, 학생회 홈페이지 만들기, 총학생회 웹사이트, 학생회 홈페이지 템플릿, 학생자치 홈페이지, 대학 학생회 사이트">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://assoai.co.kr/features/homepage/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="총학생회 공식 홈페이지 만들기 | 학생회 웹사이트 빌더">
+    <meta property="og:description" content="인스타 대신 검색 가능한 공식 홈페이지. 공약, 예산, 행사를 투명하게 공개하세요.">
+    <meta property="og:url" content="https://assoai.co.kr/features/homepage/">
+    
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    
+    <style>
+        /* 라이트 테마 오버라이드 */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+        .nav {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav .logo-icon { color: #4F6BED !important; }
+        .nav .logo-text, .nav-links a {
+            color: #1e293b !important;
+        }
+        .nav-links a:hover { color: #4F6BED !important; }
+        .nav-cta { background: #4F6BED !important; color: white !important; }
+        .footer {
+            background: #f8fafc !important;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer, .footer * { color: #64748b !important; }
+        .footer h4 { color: #1e293b !important; }
+        .footer a:hover { color: #4F6BED !important; }
+        .footer-bottom { border-top-color: #e2e8f0 !important; }
+        
+        .feature-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);
+            color: white;
+            text-align: center;
+        }
+        .feature-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .feature-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        .feature-hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+        .feature-hero .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 16px 32px;
+            background: white;
+            color: #06b6d4;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .feature-hero .btn:hover {
+            transform: scale(1.05);
+        }
+        .feature-section { padding: 80px 0; }
+        .feature-section:nth-child(even) { background: #f8fafc; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .feature-grid.reverse { direction: rtl; }
+        .feature-grid.reverse > * { direction: ltr; }
+        .feature-text h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        .feature-text p {
+            font-size: 1.1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #475569;
+        }
+        .feature-list li::before {
+            content: "✅";
+            flex-shrink: 0;
+        }
+        .feature-visual {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .mockup-header {
+            background: #f1f5f9;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mockup-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .mockup-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .mockup-dots span:first-child { background: #ef4444; }
+        .mockup-dots span:nth-child(2) { background: #f59e0b; }
+        .mockup-dots span:nth-child(3) { background: #22c55e; }
+        .mockup-url {
+            flex: 1;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-left: 8px;
+        }
+        .mockup-content { padding: 0; }
+        .website-preview {
+            min-height: 300px;
+        }
+        .website-header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .website-header .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .website-header .tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .website-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .website-nav a {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-decoration: none;
+        }
+        .website-content {
+            padding: 1.5rem;
+            background: #f8fafc;
+        }
+        .website-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        .website-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .website-card .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .website-card .title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .compare-table th, .compare-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .compare-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .compare-table td {
+            color: #64748b;
+        }
+        .compare-table .check { color: #22c55e; }
+        .compare-table .cross { color: #ef4444; }
+        .final-cta {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        .final-cta h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        .final-cta p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .final-cta .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 16px 32px;
+            background: #06b6d4;
+            color: white;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .feature-hero h1 { font-size: 2rem; }
+            .feature-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .feature-grid.reverse { direction: ltr; }
+            .website-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Asso AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#features">기능</a>
+                <a href="../index.html#pricing">도입</a>
+                <a href="../blog/index.html">블로그</a>
+            </div>
+            <a href="../auth.html" class="nav-cta">시작하기</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="feature-hero">
+        <div class="container">
+            <span class="feature-badge">🏠 핵심 기능</span>
+            <h1>총학생회 공식 홈페이지</h1>
+            <p>인스타그램 대신 검색 가능한 공식 웹사이트.<br>공약, 예산, 행사 정보를 학생들에게 투명하게 공개하세요.</p>
+            <a href="../auth.html" class="btn">
+                지금 시작하기
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Feature 1 -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h2>자체 도메인의<br>전문적인 홈페이지</h2>
+                    <p>학교 상징색에 맞춘 브랜딩, 자체 도메인으로 전문적인 총학생회 이미지를 구축하세요.</p>
+                    <ul class="feature-list">
+                        <li>auniv.assoai.kr 또는 커스텀 도메인</li>
+                        <li>학교 상징색 맞춤 테마</li>
+                        <li>로고, 대표 이미지 커스터마이징</li>
+                        <li>모바일 최적화 반응형 디자인</li>
+                        <li>Google 검색 노출 (SEO)</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="mockup-header">
+                        <div class="mockup-dots"><span></span><span></span><span></span></div>
+                        <div class="mockup-url">🔒 auniv.assoai.kr</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div class="website-preview">
+                            <div class="website-header">
+                                <div class="logo">🎓 A대학교 총학생회</div>
+                                <div class="tagline">제52대 '청춘' | 함께 만드는 캠퍼스</div>
+                            </div>
+                            <div class="website-nav">
+                                <a href="#">홈</a>
+                                <a href="#">소개</a>
+                                <a href="#">공약</a>
+                                <a href="#">예산</a>
+                                <a href="#">소식</a>
+                                <a href="#">민원</a>
+                            </div>
+                            <div class="website-content">
+                                <div class="website-cards">
+                                    <div class="website-card">
+                                        <div class="icon">🎯</div>
+                                        <div class="title">공약 현황</div>
+                                    </div>
+                                    <div class="website-card">
+                                        <div class="icon">💰</div>
+                                        <div class="title">예산 공개</div>
+                                    </div>
+                                    <div class="website-card">
+                                        <div class="icon">📬</div>
+                                        <div class="title">민원 접수</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 2: Compare -->
+    <section class="feature-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2rem; font-weight: 800; color: #1e293b; margin-bottom: 1rem;">인스타그램 vs 공식 홈페이지</h2>
+                <p style="font-size: 1.1rem; color: #64748b;">왜 인스타그램만으로는 부족할까요?</p>
+            </div>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>기능</th>
+                        <th>인스타그램</th>
+                        <th>Asso AI 홈페이지</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Google 검색 노출</td>
+                        <td class="cross">❌ 거의 안 됨</td>
+                        <td class="check">✅ SEO 최적화</td>
+                    </tr>
+                    <tr>
+                        <td>정보 아카이빙</td>
+                        <td class="cross">❌ 피드에서 묻힘</td>
+                        <td class="check">✅ 영구 보관</td>
+                    </tr>
+                    <tr>
+                        <td>공약 이행 현황</td>
+                        <td class="cross">❌ 표시 어려움</td>
+                        <td class="check">✅ 대시보드 제공</td>
+                    </tr>
+                    <tr>
+                        <td>예산 투명성</td>
+                        <td class="cross">❌ 이미지로만 공유</td>
+                        <td class="check">✅ 인터랙티브 차트</td>
+                    </tr>
+                    <tr>
+                        <td>민원/제안 접수</td>
+                        <td class="cross">❌ DM으로만</td>
+                        <td class="check">✅ 체계적인 폼</td>
+                    </tr>
+                    <tr>
+                        <td>자료실/문서 공유</td>
+                        <td class="cross">❌ 불가능</td>
+                        <td class="check">✅ 다운로드 제공</td>
+                    </tr>
+                    <tr>
+                        <td>다음 집행부 인계</td>
+                        <td class="cross">❌ 계정만 넘김</td>
+                        <td class="check">✅ 모든 데이터 유지</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Feature 3 -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-grid reverse">
+                <div class="feature-text">
+                    <h2>관리자 대시보드에서<br>쉽게 업데이트</h2>
+                    <p>코딩 없이 클릭만으로 공지사항, 행사, 갤러리를 업데이트하세요.</p>
+                    <ul class="feature-list">
+                        <li>드래그 앤 드롭 콘텐츠 편집</li>
+                        <li>공지사항 / 행사 / 갤러리 관리</li>
+                        <li>공약 진행 상태 업데이트</li>
+                        <li>예산 현황 자동 연동</li>
+                        <li>민원 접수 및 답변 관리</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="mockup-header">
+                        <div class="mockup-dots"><span></span><span></span><span></span></div>
+                        <span style="font-size: 0.85rem; color: #64748b;">콘텐츠 관리</span>
+                    </div>
+                    <div class="mockup-content" style="background: #f8fafc; padding: 1.5rem;">
+                        <div style="display: grid; gap: 0.75rem;">
+                            <div style="background: white; padding: 1rem; border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 1.5rem;">📢</span>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; color: #1e293b; font-size: 0.9rem;">공지사항</div>
+                                    <div style="font-size: 0.8rem; color: #64748b;">12개 게시물</div>
+                                </div>
+                                <span style="color: #4F6BED; font-size: 0.85rem;">+ 추가</span>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 1.5rem;">🎉</span>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; color: #1e293b; font-size: 0.9rem;">행사</div>
+                                    <div style="font-size: 0.8rem; color: #64748b;">5개 예정</div>
+                                </div>
+                                <span style="color: #4F6BED; font-size: 0.85rem;">+ 추가</span>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 1.5rem;">🖼️</span>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; color: #1e293b; font-size: 0.9rem;">갤러리</div>
+                                    <div style="font-size: 0.8rem; color: #64748b;">48장 사진</div>
+                                </div>
+                                <span style="color: #4F6BED; font-size: 0.85rem;">+ 추가</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>학생들이 찾아오는<br>공식 홈페이지를 만드세요</h2>
+            <p>인스타그램 피드에 묻히지 않는, 검색 가능한 총학생회 정보 허브.</p>
+            <a href="../auth.html" class="btn">
+                지금 시작하기
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 Asso AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

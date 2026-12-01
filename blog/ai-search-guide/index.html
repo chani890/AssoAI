@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO 메타 태그 -->
+    <title>총학생회 AI 문서 검색 완벽 가이드 | RAG 기술로 3년치 기록 관리 - Asso AI</title>
+    <meta name="description" content="총학생회 3년치 회의록, 예산서, 공문을 AI로 검색하는 방법을 알아보세요. RAG 기술 기반 자연어 검색으로 인수인계, 감사, 일상 업무 효율을 높이는 실전 가이드.">
+    <meta name="keywords" content="총학생회 문서 관리, AI 문서 검색, RAG 기술, 학생회 지식 관리, 회의록 검색, 예산서 검색, 인수인계 문서, 학생자치 AI">
+    <meta name="author" content="Asso AI">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://assoai.co.kr/blog/ai-search-guide/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="총학생회 AI 문서 검색 완벽 가이드 | 3년치 기록을 5분 만에">
+    <meta property="og:description" content="RAG 기술 기반 AI 검색으로 총학생회 문서 관리의 혁신. 인수인계, 감사, 일상 업무 효율화 방법.">
+    <meta property="og:url" content="https://assoai.co.kr/blog/ai-search-guide/">
+    <meta property="og:site_name" content="Asso AI">
+    <meta property="og:image" content="https://assoai.co.kr/og-image.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="총학생회 AI 문서 검색 완벽 가이드">
+    <meta name="twitter:description" content="RAG 기술로 3년치 회의록, 예산서를 자연어로 검색하는 방법">
+    <meta name="twitter:image" content="https://assoai.co.kr/og-image.png">
+    
+    <!-- 구조화된 데이터 (Article) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "총학생회 AI 문서 검색 완벽 가이드 - RAG 기술로 3년치 기록 관리",
+        "description": "총학생회 3년치 회의록, 예산서, 공문을 AI로 검색하는 방법. RAG 기술 기반 자연어 검색으로 인수인계, 감사, 일상 업무 효율화.",
+        "author": {
+            "@type": "Organization",
+            "name": "Asso AI"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Asso AI",
+            "url": "https://assoai.co.kr"
+        },
+        "datePublished": "2026-01-20",
+        "dateModified": "2026-01-20",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://assoai.co.kr/blog/ai-search-guide/"
+        }
+    }
+    </script>
+    
+    <!-- HowTo 구조화된 데이터 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "총학생회 AI 문서 검색 시작하기",
+        "description": "Asso AI의 RAG 기반 문서 검색 기능을 사용하여 총학생회 문서를 효율적으로 관리하는 방법",
+        "step": [
+            {
+                "@type": "HowToStep",
+                "name": "문서 업로드",
+                "text": "회의록, 예산서, 공문 등을 HWP, PDF, DOCX 형식으로 업로드합니다."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "AI 학습 대기",
+                "text": "AI가 문서를 분석하고 의미 단위로 색인화합니다 (약 1-5분 소요)."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "자연어 질문",
+                "text": "일상 언어로 '작년 축제 예산 얼마였어?' 같은 질문을 입력합니다."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "출처와 함께 답변 확인",
+                "text": "AI가 관련 문서를 찾아 답변하고, 원본 문서 출처를 함께 제공합니다."
+            }
+        ]
+    }
+    </script>
+    
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    
+    <style>
+        /* 블로그 라이트 테마 오버라이드 */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+        .nav {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav .logo-icon { color: #4F6BED !important; }
+        .nav .logo-text, .nav-links a {
+            color: #1e293b !important;
+        }
+        .nav-links a:hover { color: #4F6BED !important; }
+        .nav-cta { background: #4F6BED !important; color: white !important; }
+        .footer {
+            background: #f8fafc !important;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer, .footer * { color: #64748b !important; }
+        .footer h4 { color: #1e293b !important; }
+        .footer a:hover { color: #4F6BED !important; }
+        
+        /* 블로그 헤더 */
+        .blog-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #F59E0B 100%);
+            color: white;
+            text-align: center;
+        }
+        .blog-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .blog-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .blog-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* 블로그 본문 */
+        .blog-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .blog-content h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 3rem 0 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .blog-content h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
+        .blog-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #334155;
+            margin: 2rem 0 1rem;
+        }
+        .blog-content p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+        .blog-content ul, .blog-content ol {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        .blog-content li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #475569;
+            margin-bottom: 0.75rem;
+        }
+        .blog-content strong {
+            color: #1e293b;
+            font-weight: 600;
+        }
+        
+        /* 강조 박스 */
+        .highlight-box {
+            background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .highlight-box h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .highlight-box p, .highlight-box li {
+            color: #5b21b6;
+        }
+        
+        /* 비교 테이블 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .comparison-table td {
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        .comparison-table .old { color: #ef4444; }
+        .comparison-table .new { color: #22c55e; }
+        
+        /* 예시 대화 */
+        .example-chat {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .chat-message {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .chat-message:last-child {
+            margin-bottom: 0;
+        }
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .chat-message.user .chat-avatar {
+            background: #e2e8f0;
+        }
+        .chat-message.ai .chat-avatar {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+        }
+        .chat-bubble {
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 85%;
+        }
+        .chat-message.user .chat-bubble {
+            background: #4F6BED;
+            color: white;
+        }
+        .chat-message.ai .chat-bubble {
+            background: white;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* 스텝 가이드 */
+        .step-guide {
+            margin: 2rem 0;
+        }
+        .step-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .step-content p {
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        /* CTA 섹션 */
+        .blog-cta {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+            margin: 3rem 0;
+        }
+        .blog-cta h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .blog-cta p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1.5rem;
+        }
+        .blog-cta .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 14px 28px;
+            background: white;
+            color: #8B5CF6;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .blog-cta .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* 관련 글 */
+        .related-posts {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .related-posts h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .related-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .related-card:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+        .related-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .related-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+            .blog-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Asso AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#features">기능</a>
+                <a href="/#pricing">도입</a>
+                <a href="/blog/">블로그</a>
+                <a href="/#faq">FAQ</a>
+            </div>
+            <a href="/auth.html" class="nav-cta">시작하기</a>
+        </div>
+    </nav>
+
+    <!-- 블로그 헤더 -->
+    <header class="blog-header">
+        <div class="container">
+            <span class="blog-category">🧠 AI 기술</span>
+            <h1>총학생회 AI 문서 검색 완벽 가이드<br>RAG 기술로 3년치 기록 관리</h1>
+            <div class="blog-meta">
+                <span>📅 2026년 1월 20일</span>
+                <span>⏱️ 읽는 시간 8분</span>
+                <span>✍️ Asso AI 팀</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 블로그 본문 -->
+    <article class="blog-content">
+        <h2>🔍 총학생회 문서 관리의 현실</h2>
+        
+        <p>총학생회에서 일하다 보면 이런 상황이 너무 익숙합니다.</p>
+        
+        <ul>
+            <li>"작년 축제 예산 얼마였지?" → 구글 드라이브 폴더 10개 뒤적거림</li>
+            <li>"이 공약 진행 상황이 어떻게 됐지?" → 선배한테 카톡으로 물어봄</li>
+            <li>"학생지원팀 공문 양식 어디있어?" → 2시간 검색 후 결국 새로 작성</li>
+        </ul>
+        
+        <p>매년 집행부가 바뀌고, 졸업하고, 연락이 끊기면서 <strong>총학생회의 '기억'은 점점 사라집니다</strong>. 3년 전 문서? 존재하는지조차 모릅니다.</p>
+
+        <div class="highlight-box">
+            <h4>💡 이 글에서 배울 수 있는 것</h4>
+            <ul>
+                <li>RAG 기술이 무엇인지, 왜 총학생회에 필요한지</li>
+                <li>AI 문서 검색으로 해결할 수 있는 구체적인 문제들</li>
+                <li>Asso AI에서 문서 검색 기능을 사용하는 방법</li>
+                <li>실제 활용 시나리오와 예시 질문</li>
+            </ul>
+        </div>
+
+        <h2>🧠 RAG 기술이란?</h2>
+        
+        <p><strong>RAG(Retrieval-Augmented Generation)</strong>는 AI가 질문에 답변할 때, 단순히 학습된 지식만 사용하는 게 아니라 <strong>실제 문서를 검색해서 참고</strong>하는 기술입니다.</p>
+        
+        <h3>기존 AI와 RAG의 차이</h3>
+        
+        <table class="comparison-table">
+            <tr>
+                <th>구분</th>
+                <th>기존 AI (ChatGPT 등)</th>
+                <th>RAG 기반 AI</th>
+            </tr>
+            <tr>
+                <td>지식 범위</td>
+                <td class="old">학습 데이터까지만</td>
+                <td class="new">업로드한 문서 포함</td>
+            </tr>
+            <tr>
+                <td>출처 확인</td>
+                <td class="old">불가능 (할루시네이션 위험)</td>
+                <td class="new">원본 문서 링크 제공</td>
+            </tr>
+            <tr>
+                <td>조직 맞춤</td>
+                <td class="old">일반적인 답변</td>
+                <td class="new">우리 총학 데이터 기반 답변</td>
+            </tr>
+            <tr>
+                <td>보안</td>
+                <td class="old">외부 서버에 데이터 노출</td>
+                <td class="new">조직별 데이터 분리</td>
+            </tr>
+        </table>
+
+        <p>쉽게 말해, RAG는 <strong>"AI에게 우리 총학 문서들을 읽혀놓고, 필요할 때 찾아서 답변하게 하는 것"</strong>입니다.</p>
+
+        <h2>💬 실제 사용 예시</h2>
+        
+        <p>Asso AI의 문서 검색 기능을 사용하면 이렇게 됩니다.</p>
+
+        <div class="example-chat">
+            <div class="chat-message user">
+                <div class="chat-avatar">👤</div>
+                <div class="chat-bubble">2024년 대동제 메인 공연 아티스트 누구였어?</div>
+            </div>
+            <div class="chat-message ai">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-bubble">
+                    2024년 대동제 메인 공연에는 <strong>DAY6</strong>와 <strong>이영지</strong>가 출연했습니다.<br><br>
+                    • DAY6: 섭외비 2,800만원<br>
+                    • 이영지: 섭외비 1,400만원<br>
+                    • 공연 시간: 각 1시간<br><br>
+                    📄 출처: 2024_대동제_정산보고서.hwp (15페이지)
+                </div>
+            </div>
+        </div>
+
+        <div class="example-chat">
+            <div class="chat-message user">
+                <div class="chat-avatar">👤</div>
+                <div class="chat-bubble">학생회비 인상 관련해서 논의된 적 있어?</div>
+            </div>
+            <div class="chat-message ai">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-bubble">
+                    학생회비 인상은 2023년 제8차 회의와 2024년 제3차 회의에서 논의되었습니다.<br><br>
+                    <strong>2023년 논의:</strong><br>
+                    • 5,000원 → 7,000원 인상안 제안<br>
+                    • 학생 의견 수렴 필요로 보류<br><br>
+                    <strong>2024년 논의:</strong><br>
+                    • 인플레이션 감안 재논의<br>
+                    • 설문조사 진행 결정 (3월 예정)<br><br>
+                    📄 출처: 제8차_정기회의록.docx, 제3차_정기회의록.docx
+                </div>
+            </div>
+        </div>
+
+        <h2>📋 이런 질문들이 가능합니다</h2>
+        
+        <h3>💰 예산·정산 관련</h3>
+        <ul>
+            <li>"2023년 학생회비 총액이 얼마야?"</li>
+            <li>"작년 축제 무대 설치 비용 얼마 들었어?"</li>
+            <li>"동아리 지원금 배분 기준이 어떻게 돼?"</li>
+            <li>"예비비 사용 내역 보여줘"</li>
+        </ul>
+        
+        <h3>📝 회의·결정사항 관련</h3>
+        <ul>
+            <li>"학생회관 리모델링 언제 결정됐어?"</li>
+            <li>"통학버스 노선 변경 논의된 회의 찾아줘"</li>
+            <li>"지난 학기 안건 중 보류된 것들 뭐가 있어?"</li>
+            <li>"○○ 관련 결정이 언제 내려졌어?"</li>
+        </ul>
+        
+        <h3>🎯 공약·프로젝트 관련</h3>
+        <ul>
+            <li>"전임 회장 공약 중 완료된 거 뭐야?"</li>
+            <li>"장학금 확대 공약 진행 상황 알려줘"</li>
+            <li>"학생 편의시설 관련 진행 중인 프로젝트 있어?"</li>
+        </ul>
+        
+        <h3>📄 공문·양식 관련</h3>
+        <ul>
+            <li>"학생지원팀에 보낸 공문 양식 찾아줘"</li>
+            <li>"외부 업체 계약서 양식 있어?"</li>
+            <li>"행사 협찬 요청 공문 예시 보여줘"</li>
+        </ul>
+
+        <h2>🚀 시작하는 방법</h2>
+
+        <div class="step-guide">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>문서 업로드</h4>
+                    <p>회의록, 예산서, 공문, 보고서 등을 업로드합니다. HWP, PDF, DOCX, 엑셀 파일 모두 지원됩니다. 한 번에 여러 파일을 드래그 앤 드롭으로 올릴 수 있습니다.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>AI 학습 대기 (1~5분)</h4>
+                    <p>AI가 문서를 읽고 분석합니다. 문서를 의미 단위로 쪼개고(청킹), 각 조각을 벡터로 변환해 검색 가능한 형태로 저장합니다.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>자연어로 질문</h4>
+                    <p>검색창에 일상 언어로 질문을 입력합니다. "작년 축제 예산", "공약 진행률", "○○ 관련 회의" 등 원하는 정보를 물어보세요.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>출처와 함께 답변 확인</h4>
+                    <p>AI가 관련 문서를 찾아 답변합니다. 모든 답변에는 원본 문서 이름과 페이지 번호가 표시되어 신뢰성을 확인할 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>🎯 활용 시나리오</h2>
+        
+        <h3>시나리오 1: 인수인계 시즌</h3>
+        <p>새 집행부가 들어왔을 때, 3년치 문서를 전부 읽을 수는 없습니다. AI 검색으로 필요한 정보만 빠르게 찾아보세요.</p>
+        <ul>
+            <li>"전임 회장이 못 끝낸 공약 뭐야?"</li>
+            <li>"진행 중인 프로젝트 현황 알려줘"</li>
+            <li>"외부 파트너/협약 리스트 보여줘"</li>
+        </ul>
+        
+        <h3>시나리오 2: 감사 시즌</h3>
+        <p>감사위원회나 학생지원팀에서 자료 요청이 왔을 때, 흩어진 문서를 일일이 찾지 않아도 됩니다.</p>
+        <ul>
+            <li>"2024년 예산 항목별 집행 내역"</li>
+            <li>"학생회비 사용 내역 전체 요약"</li>
+            <li>"행사별 수입/지출 정리해줘"</li>
+        </ul>
+        
+        <h3>시나리오 3: 일상 업무</h3>
+        <p>회의 중, 공문 작성 중, 학생 문의 대응 중에도 빠르게 정보를 찾을 수 있습니다.</p>
+        <ul>
+            <li>"이 안건 전에 논의된 적 있어?"</li>
+            <li>"비슷한 공문 보낸 적 있어?"</li>
+            <li>"작년에 이 행사 어떻게 진행했어?"</li>
+        </ul>
+
+        <div class="highlight-box">
+            <h4>💡 팁: 좋은 질문 작성법</h4>
+            <ul>
+                <li><strong>구체적으로:</strong> "예산" 보다는 "2024년 대동제 예산"</li>
+                <li><strong>맥락 포함:</strong> "공문 양식" 보다는 "학생지원팀에 보낸 장학금 요청 공문"</li>
+                <li><strong>시간 범위:</strong> "회의록" 보다는 "2024년 하반기 회의록"</li>
+            </ul>
+        </div>
+
+        <h2>🔐 보안과 프라이버시</h2>
+        
+        <p>학생자치 데이터는 민감합니다. Asso AI는 다음과 같은 보안 원칙을 따릅니다.</p>
+        
+        <ul>
+            <li><strong>조직별 데이터 분리:</strong> A 총학은 B 총학 데이터에 절대 접근할 수 없습니다.</li>
+            <li><strong>역할 기반 권한:</strong> 회장/부회장/국장/일반 부원별로 열람 범위가 다릅니다.</li>
+            <li><strong>검색 로그 기록:</strong> 누가 무엇을 검색했는지 추적 가능합니다.</li>
+            <li><strong>데이터 삭제권:</strong> 언제든 업로드한 문서의 완전 삭제를 요청할 수 있습니다.</li>
+        </ul>
+
+        <h2>🔗 Coming Soon: 외부 서비스 연동</h2>
+        
+        <p>총학생회 데이터는 한 곳에만 있지 않습니다. <strong>카카오톡 단톡방</strong>, <strong>슬랙</strong>, <strong>노션</strong>, <strong>구글 드라이브</strong>에 흩어져 있죠. Asso AI는 이 모든 데이터를 자동으로 수집하고 연결하는 <strong>AI 에이전트</strong> 기능을 준비하고 있습니다.</p>
+        
+        <h3>연동 예정 서비스</h3>
+        
+        <table class="comparison-table">
+            <tr>
+                <th>서비스</th>
+                <th>수집 대상</th>
+                <th>활용 예시</th>
+            </tr>
+            <tr>
+                <td>💬 <strong>카카오톡</strong></td>
+                <td>집행부 단톡방, 부서별 단톡방 대화</td>
+                <td>"축제 관련 대화 내용 요약해줘"</td>
+            </tr>
+            <tr>
+                <td>💼 <strong>슬랙</strong></td>
+                <td>채널별 대화, 스레드, 공유 파일</td>
+                <td>"디자인 채널에서 로고 관련 논의 찾아줘"</td>
+            </tr>
+            <tr>
+                <td>📝 <strong>노션</strong></td>
+                <td>페이지, 데이터베이스, 위키</td>
+                <td>"행사 기획 페이지 전부 보여줘"</td>
+            </tr>
+            <tr>
+                <td>📁 <strong>구글 드라이브</strong></td>
+                <td>문서, 스프레드시트, 프레젠테이션</td>
+                <td>"예산 관련 스프레드시트 찾아줘"</td>
+            </tr>
+        </table>
+        
+        <h3>AI 에이전트의 가능성</h3>
+        
+        <p>단순히 데이터를 수집하는 것을 넘어, AI 에이전트는 이런 일들을 자동으로 수행합니다:</p>
+        
+        <ul>
+            <li><strong>🔄 자동 수집:</strong> 새로운 대화나 문서가 생기면 자동으로 RAG에 추가</li>
+            <li><strong>🧩 맥락 연결:</strong> "이 안건은 3주 전 카톡에서 먼저 논의됐어요" 처럼 출처 간 연결</li>
+            <li><strong>📊 자동 요약:</strong> 매주/매월 주요 논의 내용을 요약 리포트로 생성</li>
+            <li><strong>🔔 스마트 알림:</strong> "인수인계에 필요한 자료가 정리됐습니다" 자동 알림</li>
+        </ul>
+        
+        <div class="highlight-box">
+            <h4>🎯 실제 시나리오: 에이전트가 있는 인수인계</h4>
+            <ol>
+                <li>새 회장단이 취임하면 AI 에이전트가 자동으로 활성화</li>
+                <li>지난 1년간 카톡, 노션, 드라이브에 쌓인 데이터 자동 수집</li>
+                <li>"작년에 이 공약 어떻게 논의됐어?" 물으면 카톡 대화 → 회의록 → 최종 결정문서까지 연결해서 답변</li>
+                <li>인수인계 리포트에 "이 내용은 카톡에서 시작되어 노션 회의록으로 정리됨" 출처 트래킹 포함</li>
+            </ol>
+        </div>
+        
+        <p>더 이상 <strong>"그거 누가 알아?"</strong>, <strong>"그 파일 어디있지?"</strong> 하지 않아도 됩니다. AI가 총학생회의 모든 기억을 연결하고 정리해드립니다.</p>
+
+        <!-- CTA -->
+        <div class="blog-cta">
+            <h3>3년치 문서, 5분 만에 검색해보세요</h3>
+            <p>구글 드라이브 뒤지는 시간, AI에게 맡기세요.</p>
+            <a href="/features/ai-search/" class="btn">
+                AI 문서 검색 자세히 보기 →
+            </a>
+        </div>
+
+        <!-- 관련 글 -->
+        <div class="related-posts">
+            <h3>📚 관련 가이드</h3>
+            <div class="related-grid">
+                <a href="/blog/handover-guide/" class="related-card">
+                    <h4>총학생회 인수인계 완벽 가이드</h4>
+                    <p>체계적인 인수인계를 위한 체크리스트와 베스트 프랙티스</p>
+                </a>
+                <a href="/features/handover/" class="related-card">
+                    <h4>AI 인수인계 리포트</h4>
+                    <p>1년 운영 데이터를 자동으로 정리하는 방법</p>
+                </a>
+                <a href="/blog/first-week-checklist/" class="related-card">
+                    <h4>취임 첫 주 체크리스트</h4>
+                    <p>새 집행부가 가장 먼저 해야 할 5가지</p>
+                </a>
+                <a href="/blog/budget-management-tips/" class="related-card">
+                    <h4>예산 관리 꿀팁</h4>
+                    <p>총학생회 예산 관리 노하우와 실수 피하기</p>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">◈</span>
+                        <span class="logo-text">Asso AI</span>
+                    </div>
+                    <p>학생자치 조직을 위한 AI 운영 OS</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>기능</h4>
+                        <a href="/features/ai-search/">AI 문서 검색</a>
+                        <a href="/features/handover/">인수인계 리포트</a>
+                        <a href="/features/minutes/">회의록 자동 생성</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>리소스</h4>
+                        <a href="/blog/">블로그</a>
+                        <a href="/#faq">FAQ</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Asso AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

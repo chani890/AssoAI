@@ -1,0 +1,49 @@
+# Asso AI - 학생자치 조직을 위한 AI 운영 OS
+# https://assoai.co.kr
+
+# 모든 검색엔진 크롤러 허용
+User-agent: *
+Allow: /
+
+# 크롤링 제외할 경로 (민감한 페이지)
+Disallow: /config/
+Disallow: /server/
+Disallow: /sql/
+Disallow: /worker/
+Disallow: /functions/
+Disallow: /src/
+Disallow: /*.js$
+Disallow: /*.css$
+
+# 크롤링 허용 (랜딩 페이지 및 주요 페이지)
+Allow: /index.html
+Allow: /auth.html
+Allow: /demo.html
+Allow: /styles.css
+Allow: /script.js
+
+# Google 전용 설정
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+# Bing 전용 설정
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+# Naver 전용 설정
+User-agent: Yeti
+Allow: /
+Crawl-delay: 1
+
+# Daum 전용 설정
+User-agent: Daumoa
+Allow: /
+Crawl-delay: 1
+
+# 사이트맵 위치
+Sitemap: https://assoai.co.kr/sitemap.xml
+
+# 호스트 정보
+Host: https://assoai.co.kr

@@ -1,0 +1,52 @@
+{
+  "name": "assoai-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "engines": {
+    "node": ">=20 <26"
+  },
+  "scripts": {
+    "start": "expo start",
+    "start:offline": "expo start --offline",
+    "start:ci": "CI=1 expo start --localhost --port 8081",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test:calendar": "node --test tests/calendar.test.cjs",
+    "test:receipt": "node --test tests/receipt.test.cjs"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "^57.0.15",
+    "@expo/vector-icons": "^15.1.1",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "^2.115.0",
+    "expo": "~57.0.20",
+    "expo-auth-session": "~57.0.11",
+    "expo-constants": "^57.0.17",
+    "expo-dev-client": "~57.0.18",
+    "expo-document-picker": "~57.0.1",
+    "expo-file-system": "~57.0.6",
+    "expo-image-picker": "~57.0.16",
+    "expo-linking": "^57.0.9",
+    "expo-router": "~57.0.19",
+    "expo-status-bar": "^57.0.1",
+    "expo-web-browser": "~57.0.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-gesture-handler": "~2.32.0",
+    "react-native-reanimated": "4.5.1",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0",
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-web": "^0.21.2",
+    "react-native-worklets": "0.10.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Environment Variables (보안 중요!)
+# config/env.js  # 템플릿 파일은 배포를 위해 포함 (키 없음)
+config/env.local.js
+
+# 모든 .env 파일 (프로젝트 전체)
+.env
+.env.local
+.env*.local
+
+# 서버 환경 변수 (특히 중요!)
+server/.env
+server/.env.local
+server/.env.production
+
+# Build
+dist/
+.cache/
+
+# Server uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+config/env.local.js
+
+# Local credentials, dependencies and build output
+.env.*
+!.env.example
+!**/.env.example
+**/node_modules */
+mobile/dist-*/
+.wrangler/
+
+# Locally generated material
+/assets/generated/
+/outputs/
+/sample-data/

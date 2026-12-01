@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>총학생회 회의록 작성법: AI로 5분 만에 끝내기 - Asso AI</title>
+    <meta name="description" content="매주 반복되는 총학생회 회의록 작성, 더 이상 밤새지 마세요. AI를 활용해 5분 만에 완성하는 방법을 공개합니다. 회의록 양식 템플릿 포함.">
+    <meta name="keywords" content="총학생회 회의록, 회의록 작성법, AI 회의록, 학생회 회의록 양식, 회의록 템플릿, 회의록 자동화">
+    <link rel="canonical" href="https://assoai.co.kr/blog/meeting-minutes-ai/">
+    
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="총학생회 회의록 작성법: AI로 5분 만에 끝내기">
+    <meta property="og:description" content="매주 반복되는 총학생회 회의록 작성, AI를 활용해 5분 만에 완성하는 방법.">
+    <meta property="og:url" content="https://assoai.co.kr/blog/meeting-minutes-ai/">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="Asso AI">
+    <meta property="og:image" content="https://assoai.co.kr/og-meeting-minutes.png">
+    <meta property="article:published_time" content="2026-01-17">
+    <meta property="article:section" content="회의록">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="총학생회 회의록 작성법: AI로 5분 만에 끝내기">
+    <meta name="twitter:description" content="매주 반복되는 회의록 작성, AI를 활용해 5분 만에 완성하는 방법.">
+    <meta name="twitter:image" content="https://assoai.co.kr/og-meeting-minutes.png">
+    
+    <!-- 구조화된 데이터 - Article -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "총학생회 회의록 작성법: AI로 5분 만에 끝내기",
+        "description": "매주 반복되는 총학생회 회의록 작성, 더 이상 밤새지 마세요. AI를 활용해 5분 만에 완성하는 방법을 공개합니다.",
+        "author": {"@type": "Organization", "name": "Asso AI"},
+        "publisher": {"@type": "Organization", "name": "Asso AI", "url": "https://assoai.co.kr"},
+        "datePublished": "2026-01-17",
+        "dateModified": "2026-01-20",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://assoai.co.kr/blog/meeting-minutes-ai/"}
+    }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    
+    <style>
+        body { background: #ffffff !important; color: #1e293b !important; }
+        .nav { background: rgba(255, 255, 255, 0.98) !important; backdrop-filter: blur(20px); border-bottom: 1px solid #e2e8f0; }
+        .nav .logo-icon { color: #4F6BED !important; }
+        .nav .logo-text, .nav-links a { color: #1e293b !important; }
+        .nav-links a:hover { color: #4F6BED !important; }
+        .nav-cta { background: #4F6BED !important; color: white !important; }
+        .footer { background: #f8fafc !important; border-top: 1px solid #e2e8f0; }
+        .footer, .footer * { color: #64748b !important; }
+        .footer h4 { color: #1e293b !important; }
+        
+        .article-header { padding: 120px 0 40px; background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); color: white; }
+        .article-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; font-size: 0.9rem; opacity: 0.9; }
+        .article-category { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; }
+        .article-header h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.3; margin-bottom: 1.5rem; max-width: 800px; color: white; }
+        .article-header p { font-size: 1.2rem; opacity: 0.9; max-width: 700px; line-height: 1.7; color: white; }
+        .article-content { max-width: 800px; margin: 0 auto; padding: 60px 20px; background: white; }
+        .article-content h2 { font-size: 1.75rem; font-weight: 800; color: #1e293b; margin: 3rem 0 1.5rem; padding-top: 1rem; border-top: 2px solid #e2e8f0; }
+        .article-content h2:first-of-type { border-top: none; margin-top: 0; }
+        .article-content h3 { font-size: 1.25rem; font-weight: 700; color: #334155; margin: 2rem 0 1rem; }
+        .article-content p { font-size: 1.1rem; line-height: 1.9; color: #374151; margin-bottom: 1.5rem; }
+        .article-content ul, .article-content ol { margin: 1.5rem 0; padding-left: 1.5rem; }
+        .article-content li { font-size: 1.05rem; line-height: 1.9; color: #374151; margin-bottom: 0.75rem; }
+        .article-content strong { color: #1e293b; font-weight: 600; }
+        .template-box { background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 2rem; margin: 2rem 0; font-family: monospace; font-size: 0.9rem; white-space: pre-wrap; color: #92400e; }
+        .step-box { background: #f8fafc; border-left: 4px solid #f59e0b; padding: 1.5rem; margin: 1.5rem 0; border-radius: 0 12px 12px 0; }
+        .step-box h4 { color: #b45309; margin-bottom: 0.5rem; }
+        .cta-box { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); border-radius: 20px; padding: 3rem; text-align: center; color: white; margin: 3rem 0; }
+        .cta-box h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; color: white; }
+        .cta-box p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 1.5rem; color: white; }
+        .cta-box .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 14px 28px; background: white; color: #f59e0b; border-radius: 12px; font-weight: 700; text-decoration: none; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 1.75rem; } }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo"><span class="logo-icon">◈</span><span class="logo-text">Asso AI</span></a>
+            <div class="nav-links">
+                <a href="/#features">기능</a>
+                <a href="/#pricing">도입</a>
+                <a href="/blog/">블로그</a>
+                <a href="/#faq">FAQ</a>
+            </div>
+            <a href="/auth.html" class="nav-cta">시작하기</a>
+        </div>
+    </nav>
+
+    <header class="article-header">
+        <div class="container">
+            <div class="article-meta">
+                <span class="article-category">회의록</span>
+                <span>2026.01.17</span>
+                <span>·</span>
+                <span>8분 읽기</span>
+            </div>
+            <h1>총학생회 회의록 작성법: AI로 5분 만에 끝내기</h1>
+            <p>매주 반복되는 회의록 작성, 더 이상 밤새지 마세요. AI를 활용해 5분 만에 완성하는 방법을 공개합니다.</p>
+        </div>
+    </header>
+
+    <article class="article-content">
+        
+        <h2>회의록, 왜 이렇게 오래 걸릴까?</h2>
+        
+        <p>총학생회 정기회의 후 회의록 작성. 많은 사무국장/총무가 <strong>2~3시간</strong>을 투자합니다. 왜 그럴까요?</p>
+        
+        <ul>
+            <li>회의 중 메모가 불완전함</li>
+            <li>누가 무슨 말을 했는지 기억이 안 남</li>
+            <li>결정 사항과 논의 사항 구분이 어려움</li>
+            <li>양식에 맞게 정리하는 데 시간 소요</li>
+            <li>담당자/마감일 등 후속 조치 정리</li>
+        </ul>
+        
+        <p>AI를 활용하면 이 과정을 <strong>5분</strong>으로 단축할 수 있습니다.</p>
+
+        <h2>AI 회의록 작성 3단계</h2>
+        
+        <div class="step-box">
+            <h4>Step 1: 회의 중 메모 또는 녹음</h4>
+            <p>회의 중에 핵심 내용을 간략히 메모하거나, 녹음해두세요. 완벽한 문장이 아니어도 됩니다. 키워드 수준이면 충분합니다.</p>
+        </div>
+        
+        <div class="step-box">
+            <h4>Step 2: AI에게 회의록 형식으로 정리 요청</h4>
+            <p>메모 내용을 AI(ChatGPT, Claude 등)에게 전달하며 "총학생회 회의록 형식으로 정리해줘"라고 요청합니다.</p>
+        </div>
+        
+        <div class="step-box">
+            <h4>Step 3: 검토 및 보완</h4>
+            <p>AI가 정리한 내용을 검토하고, 틀린 부분이나 빠진 내용을 보완합니다. 처음부터 쓰는 것보다 훨씬 빠릅니다.</p>
+        </div>
+
+        <h2>회의록 양식 템플릿</h2>
+        
+        <p>다음은 총학생회에서 일반적으로 사용하는 회의록 양식입니다.</p>
+        
+        <div class="template-box">제○○차 정기회의 회의록
+
+1. 일시: 2026년 ○월 ○일 (○) 18:00 ~ 20:00
+2. 장소: 학생회실
+3. 참석자: 홍길동(회장), 김철수(부회장), ... (총 ○명)
+4. 불참자: 없음 / 이영희(사유: 수업)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[안건 1] 대동제 예산 확정
+
+▶ 논의 내용
+- 총 예산 2,000만원 중 행사비 1,200만원 배정 제안
+- 작년 대비 200만원 증액 (무대 장비 임대료 인상)
+- 복지국에서 간식비 별도 요청
+
+▶ 결정 사항
+- 예산 2,000만원 확정 (찬성 8, 반대 0)
+- 간식비는 복지 예산에서 별도 편성
+
+▶ 담당자: 문화국장
+▶ 마감일: 2026.03.15
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[안건 2] 셔틀버스 노선 추가 건
+...
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[기타 사항]
+- 다음 회의: 2026년 ○월 ○일 18:00
+- 전달 사항: ...
+
+작성자: ○○○ (사무국장)
+작성일: 2026.○.○</div>
+
+        <h2>AI에게 전달할 프롬프트 예시</h2>
+        
+        <p>다음과 같이 AI에게 요청하면 됩니다:</p>
+        
+        <div class="template-box">"다음 회의 메모를 총학생회 정기회의록 형식으로 정리해줘.
+안건별로 논의 내용, 결정 사항, 담당자, 마감일을 구분해서 작성해줘.
+
+[회의 메모]
+- 대동제 예산 2000만원으로 확정, 문화국장 담당, 3/15까지
+- 셔틀버스 노선 추가 건 학교 협의 중, 다음 달 결과 나옴
+- 도서관 냉방 민원 처리 완료
+..."</div>
+
+        <h2>Asso AI로 더 쉽게</h2>
+        
+        <p>Asso AI를 사용하면 <strong>회의 메모만 입력</strong>하면 자동으로:</p>
+        
+        <ul>
+            <li>📝 안건별 정리</li>
+            <li>✅ 결정 사항 / 보류 사항 분리</li>
+            <li>👤 담당자 / 마감일 추출</li>
+            <li>📄 공문 초안 자동 생성</li>
+            <li>🔍 과거 회의록 검색</li>
+        </ul>
+
+        <div class="cta-box">
+            <h3>회의록 작성, 5분이면 충분합니다</h3>
+            <p>Asso AI로 반복 업무를 자동화하고, 더 중요한 일에 집중하세요.</p>
+            <a href="/auth.html" class="btn">지금 시작하기 →</a>
+        </div>
+        
+    </article>
+
+    <!-- Related Posts -->
+    <section style="background: #f8fafc; padding: 60px 0;">
+        <div class="container">
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; text-align: center; color: #1e293b;">📚 관련 가이드</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+                <a href="/blog/handover-guide/" style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-decoration: none;">
+                    <span style="font-size: 2rem;">📋</span>
+                    <h4 style="color: #1e293b; margin: 0.75rem 0 0.5rem; font-size: 1rem;">총학생회 인수인계 완벽 가이드</h4>
+                    <p style="color: #64748b; font-size: 0.85rem; margin: 0;">체크리스트부터 문서 정리까지</p>
+                </a>
+                <a href="/blog/budget-management-guide/" style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-decoration: none;">
+                    <span style="font-size: 2rem;">💰</span>
+                    <h4 style="color: #1e293b; margin: 0.75rem 0 0.5rem; font-size: 1rem;">예산 관리 가이드</h4>
+                    <p style="color: #64748b; font-size: 0.85rem; margin: 0;">100만원 실수를 막는 방법</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo"><span class="logo-icon">◈</span><span class="logo-text">Asso AI</span></div>
+                    <p>학생자치 조직을 위한 AI 운영 OS</p>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 Asso AI. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO 메타 태그 -->
+    <title>블로그 | Asso AI - 총학생회 운영 가이드, 인수인계, 회의록 작성법</title>
+    <meta name="description" content="총학생회 운영에 필요한 모든 정보를 담았습니다. 인수인계 방법, 회의록 작성법, 예산 관리, 공약 관리까지 학생자치 운영 노하우를 확인하세요.">
+    <meta name="keywords" content="총학생회 운영, 학생회 인수인계, 회의록 작성법, 예산 관리, 공약 관리, 학생자치, 총학생회 가이드">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://assoai.co.kr/blog/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="총학생회 운영 가이드 | Asso AI 블로그">
+    <meta property="og:description" content="총학생회 인수인계, 회의록 작성, 예산 관리 등 학생자치 운영에 필요한 모든 가이드">
+    <meta property="og:url" content="https://assoai.co.kr/blog/">
+    <meta property="og:locale" content="ko_KR">
+    
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    
+    <style>
+        /* 블로그 라이트 테마 오버라이드 */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+        
+        /* 네비게이션 라이트 모드 */
+        .nav {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav .logo-icon {
+            color: #4F6BED !important;
+        }
+        .nav .logo-text,
+        .nav-links a {
+            color: #1e293b !important;
+        }
+        .nav-links a:hover {
+            color: #4F6BED !important;
+        }
+        .nav-links a.active {
+            color: #4F6BED !important;
+        }
+        .nav-cta {
+            background: #4F6BED !important;
+            color: white !important;
+        }
+        
+        /* 푸터 라이트 모드 */
+        .footer {
+            background: #f8fafc !important;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer, .footer * {
+            color: #64748b !important;
+        }
+        .footer h4 {
+            color: #1e293b !important;
+        }
+        .footer a:hover {
+            color: #4F6BED !important;
+        }
+        .footer-bottom {
+            border-top-color: #e2e8f0 !important;
+        }
+        
+        .blog-hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .blog-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        .blog-hero p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 60px 0;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            border: 1px solid #e2e8f0;
+        }
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            border-color: #4F6BED;
+        }
+        .blog-card-image {
+            height: 200px;
+            background: linear-gradient(135deg, #4F6BED 0%, #6FA8FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .blog-card-content {
+            padding: 1.5rem;
+            background: white;
+        }
+        .blog-card-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f1f5f9;
+            color: #4F6BED;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .blog-card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+        .blog-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .blog-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+        
+        .category-filter {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .category-btn {
+            padding: 8px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            background: white;
+            color: #64748b;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .category-btn:hover, .category-btn.active {
+            border-color: #4F6BED;
+            color: #4F6BED;
+            background: #f0f4ff;
+        }
+        .featured-post {
+            background: linear-gradient(135deg, #4F6BED 0%, #6FA8FF 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            color: white;
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .featured-post h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .featured-post p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .featured-post .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 24px;
+            background: white;
+            color: #4F6BED;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .featured-post .btn:hover {
+            transform: scale(1.05);
+        }
+        .featured-visual {
+            font-size: 8rem;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .featured-post {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .featured-visual {
+                order: -1;
+                font-size: 5rem;
+            }
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Asso AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#features">기능</a>
+                <a href="/#pricing">도입</a>
+                <a href="/blog/" class="active">블로그</a>
+                <a href="/#faq">FAQ</a>
+            </div>
+            <a href="/auth.html" class="nav-cta">시작하기</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>📚 총학생회 운영 가이드</h1>
+            <p>인수인계부터 감사까지, 총학생회 운영에 필요한 모든 노하우를 담았습니다. 매년 바뀌어도 끊기지 않는 운영의 비결을 확인하세요.</p>
+            
+            <div class="category-filter">
+                <button class="category-btn active">전체</button>
+                <button class="category-btn">인수인계</button>
+                <button class="category-btn">회의록</button>
+                <button class="category-btn">예산관리</button>
+                <button class="category-btn">공약관리</button>
+                <button class="category-btn">홈페이지</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="container" style="padding-top: 60px;">
+        <div class="featured-post">
+            <div class="featured-content">
+                <span style="opacity: 0.8; font-weight: 600;">📌 추천 가이드</span>
+                <h2>총학생회 인수인계 완벽 가이드</h2>
+                <p>당선 직후부터 취임까지, 체크리스트부터 문서 정리까지. 새 집행부가 꼭 알아야 할 인수인계의 모든 것을 담았습니다.</p>
+                <a href="/blog/handover-guide/" class="btn">
+                    가이드 읽기
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="featured-visual">📋</div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="container">
+        <div class="blog-grid">
+            
+            <!-- Post 0 - AI 문서 검색 가이드 (NEW) -->
+            <a href="/blog/ai-search-guide/" class="blog-card" style="border: 2px solid #8B5CF6; position: relative;">
+                <div style="position: absolute; top: 12px; right: 12px; background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; z-index: 10;">NEW</div>
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #F59E0B 100%);">🧠</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category" style="background: #ede9fe; color: #7c3aed;">AI 기술</span>
+                    <h2>총학생회 AI 문서 검색 완벽 가이드: RAG 기술로 3년치 기록 관리</h2>
+                    <p>회의록, 예산서, 공문을 AI가 자연어로 검색해줍니다. "작년 축제 예산?" 물으면 출처와 함께 답변.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.20</span>
+                        <span>·</span>
+                        <span>8분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 1 - 인수인계 가이드 -->
+            <a href="/blog/handover-guide/" class="blog-card">
+                <div class="blog-card-image">📋</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">인수인계</span>
+                    <h2>총학생회 인수인계 완벽 가이드: 체크리스트부터 문서 정리까지</h2>
+                    <p>당선 후 막막한 신임 회장단을 위한 인수인계 완전 정복. 무엇을, 어떻게, 언제 받아야 하는지 단계별로 정리했습니다.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.19</span>
+                        <span>·</span>
+                        <span>10분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 2 - 취임 첫 주 -->
+            <a href="/blog/first-week-checklist/" class="blog-card">
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">✅</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">인수인계</span>
+                    <h2>새 총학생회가 취임 첫 주에 꼭 해야 할 5가지</h2>
+                    <p>취임 첫 주는 1년 운영의 방향을 결정합니다. 가장 먼저 챙겨야 할 5가지 핵심 업무를 알려드립니다.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.18</span>
+                        <span>·</span>
+                        <span>7분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 3 - 회의록 AI -->
+            <a href="/blog/meeting-minutes-ai/" class="blog-card">
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);">📝</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">회의록</span>
+                    <h2>총학생회 회의록 작성법: AI로 5분 만에 끝내기</h2>
+                    <p>매주 반복되는 회의록 작성, 더 이상 밤새지 마세요. AI를 활용해 5분 만에 완성하는 방법을 공개합니다.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.17</span>
+                        <span>·</span>
+                        <span>8분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 4 - 예산 관리 -->
+            <a href="/blog/budget-management-guide/" class="blog-card">
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);">💰</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">예산관리</span>
+                    <h2>총학생회 예산 관리 가이드: 100만원 실수를 막는 방법</h2>
+                    <p>예산 관리에서 가장 흔한 실수와 해결책을 정리했습니다. 체계적인 관리로 손실을 막으세요.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.16</span>
+                        <span>·</span>
+                        <span>10분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 5 - 공약 관리 -->
+            <a href="/blog/pledge-tracking/" class="blog-card">
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);">🎯</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">공약관리</span>
+                    <h2>총학생회 공약 이행률을 높이는 3가지 전략</h2>
+                    <p>선거 때 약속한 공약, 실제로 얼마나 이행하고 계신가요? 학생들의 신뢰를 얻는 전략을 공유합니다.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.15</span>
+                        <span>·</span>
+                        <span>7분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 6 - 홈페이지 -->
+            <a href="/blog/why-homepage/" class="blog-card">
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);">🏠</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">홈페이지</span>
+                    <h2>총학생회 공식 홈페이지가 필요한 5가지 이유</h2>
+                    <p>SNS만으로 충분하다고요? 공식 홈페이지가 왜 필요한지 5가지 이유를 설명합니다.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.14</span>
+                        <span>·</span>
+                        <span>6분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 7 - 비대위 -->
+            <a href="/blog/emergency-committee/" class="blog-card">
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);">🚨</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">비상운영</span>
+                    <h2>비대위(비상대책위원회) 운영 가이드</h2>
+                    <p>총학생회 공백기, 어떻게 대처해야 할까요? 비대위 운영의 핵심 원칙과 실무 가이드입니다.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.13</span>
+                        <span>·</span>
+                        <span>9분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Post 8 - 감사 준비 -->
+            <a href="/blog/audit-preparation/" class="blog-card">
+                <div class="blog-card-image" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);">📊</div>
+                <div class="blog-card-content">
+                    <span class="blog-card-category">감사</span>
+                    <h2>총학생회 감사 대비 완벽 가이드</h2>
+                    <p>감사에서 자주 지적되는 항목과 대비 방법을 정리했습니다. 지적 0건을 목표로 준비하세요.</p>
+                    <div class="blog-card-meta">
+                        <span>2026.01.12</span>
+                        <span>·</span>
+                        <span>10분 읽기</span>
+                    </div>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="background: #f8fafc; padding: 80px 0; margin-top: 60px;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2rem; font-weight: 800; color: #1e293b; margin-bottom: 1rem;">
+                운영 노하우를 시스템으로 만들어보세요
+            </h2>
+            <p style="font-size: 1.1rem; color: #64748b; margin-bottom: 2rem;">
+                Asso AI와 함께라면 인수인계도, 회의록도, 예산 관리도 쉬워집니다.
+            </p>
+            <a href="/auth.html" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 16px 32px; font-size: 1.1rem;">
+                지금 시작하기
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">◈</span>
+                        <span class="logo-text">Asso AI</span>
+                    </div>
+                    <p>학생자치 조직을 위한 AI 운영 OS</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>서비스</h4>
+                        <a href="/#features">기능 소개</a>
+                        <a href="/#use-cases">사용 사례</a>
+                        <a href="/#pricing">도입 방식</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>리소스</h4>
+                        <a href="/blog/">블로그</a>
+                        <a href="/#faq">FAQ</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Asso AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>
